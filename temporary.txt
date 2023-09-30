@@ -1,0 +1,10 @@
+rgb(9, 12, 15);
+
+hsl(0, 0%, 10%);
+
+rgb(29, 30, 62);
+
+ font-family: "Mooli", arial;
+    background-color: rgb(18, 18, 47);
+    margin-left: -2px;    
+    margin-right: -2px; 

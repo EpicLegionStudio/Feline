@@ -1,0 +1,393 @@
+p::selection,
+.logoName::selection,
+.navbar a::selection,
+h3::selection, #firstBoxLeft::selection{
+    background-color: rgb(30, 42, 53);
+}
+
+.logo::selection,
+.title::selection,
+.titleImage::selection {
+    user-select: none;
+}
+
+body {
+    margin: 0px;
+    background-color: hsl(209, 28%, 16%);
+}   
+
+main p {
+    margin-top: 0px;
+    background-color: rgb(96, 104, 135);
+    margin-left: 55px;
+    margin-right: 55px;
+    padding: 20px;
+    text-indent: 50px;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    font-size: 18px;
+    box-shadow: 7px 7px 5px black;
+    clear: both;
+}
+
+h3 {
+    text-align: center;
+    background-color: rgb(96, 104, 135);
+    margin: 20px;
+    margin-left: 55px;
+    margin-right: 55px;
+    padding: 15px;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    font-size: 20px;
+    box-shadow: 7px 7px 5px black;
+    font-family: "pixelFont";
+
+}
+
+#HTMLCSS {
+    text-align: center;
+    background-color: rgb(96, 104, 135);
+    margin: 20px;
+    margin-left: 40%;
+    margin-right: 40%;
+    padding: 15px;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    font-size: 20px;
+    box-shadow: 7px 7px 5px black;
+    font-family: "pixelFont";
+
+}
+
+.firstBoxContainer {
+    display: flex;
+    height: 130vh;
+    flex-direction: column;
+    justify-content: space-evenly;
+    background-color: hsl(209, 28%, 11%);
+}
+
+.firstBoxContainer h3 {
+    margin-top: 0px;
+    margin-left: 30%;
+    margin-right: 30%;
+    background-color: hsl(241, 70%, 15%);
+    font-size: 1vw;
+}
+
+.firstBox {
+    display: flex;
+    text-align: center;
+    box-sizing: border-box;
+    height: 33.33%;
+}
+
+#firstBoxLeft::-webkit-scrollbar, #secondBoxRight::-webkit-scrollbar, #thirdBoxLeft::-webkit-scrollbar {
+    display: none;
+}
+
+#firstBoxLeft {
+    background-color: hsl(228, 17%, 25%);
+    padding: 15px;
+    width: 65%;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    margin: 20px 20px 10px 20px;
+    box-shadow: 7px 7px 5px black;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    
+}
+
+#firstBoxPicture {
+    background-color: hsl(228, 17%, 25%);
+    padding: 15px;
+    margin: 20px 20px 10px 0px;
+    box-shadow: 7px 7px 5px black;
+    width: 35%;
+
+}
+
+.secondBox {
+    display: flex;
+    text-align: center;
+    box-sizing: border-box;
+    flex-direction: row-reverse;
+    height: 33.33%;
+}
+
+#secondBoxRight {
+    background-color: hsl(228, 17%, 25%);
+    padding: 15px;
+    width: 65%;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    margin: 10px 20px 10px;
+    box-shadow: 7px 7px 5px black;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#secondBoxPicture {
+    background-color: hsl(228, 17%, 25%);
+    padding: 15px;
+    margin: 10px 0px 10px 20px;
+    box-shadow: 7px 7px 5px black;
+    width: 35%;
+}
+
+.thirdBox {
+    display: flex;
+    text-align: center;
+    box-sizing: border-box;
+    height: 33.33%;
+
+}
+
+#thirdBoxLeft {
+    background-color: hsl(228, 17%, 25%);
+    padding: 15px;
+    width: 65%;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    margin: 10px 20px 20px 20px;
+    box-shadow: 7px 7px 5px black;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#thirdBoxPicture {
+    background-color: hsl(228, 17%, 25%);
+    padding: 15px;
+    margin: 10px 20px 20px 0px;
+    box-shadow: 7px 7px 5px black;
+    width: 35%;
+}
+
+.navbar {
+    position: fixed;
+    top: 0px;
+    z-index: 9;
+    right: 0px;
+    width: 100%;
+}
+
+.logoBox {
+    position: relative;
+    float: left;
+}
+
+.logo {
+    position: relative;
+    width: 50px;
+    right: -0.7em;
+    top: 1em;
+    float: left;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.logoName {
+    position: relative;
+    font-family: "Goldman";
+    font-size: 35px;
+    color: rgb(205, 206, 207);
+    padding: 20px;
+    overflow: auto;
+    margin: 0px;
+    float: left;
+    max-width: 100%;
+}
+
+.navbar ul {
+    list-style-type: none;
+    padding-inline-start: 0px;
+    max-width: 100%;
+    margin: 0px;
+    overflow: auto;
+    transition: background-color 0.4s ease-in-out;
+}
+
+.navbar.scrolled ul {
+    background-color: rgb(18, 18, 47);
+    opacity: 0.95;
+}
+
+.navbar li a {
+    font-family: verdana;
+    font-size: 25px;
+    color: rgb(205, 206, 207);
+    padding: 25px;
+    border: 0px;
+    text-decoration: none;
+    transition: background-color 0.4s ease-in-out;
+    max-width: 100%;
+}
+
+.navbar.scrolled a {
+    color: rgb(205, 206, 207);
+}
+
+.navbar a:hover {
+    background-color: rgb(17, 4, 23);
+
+}
+
+.navbar a:active {
+    background-color: rgb(44, 35, 91);
+    color: rgb(255, 255, 255);
+    transition: background-color 0s ease-in-out;
+}
+
+@media only screen and (max-width: 960px) {
+
+    .logoName {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 805px) {
+
+    .logoBox {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 755px) {
+
+    .navbar li {
+        width: 100%;
+        text-align: right;
+    }
+}
+
+.navbar li {
+    padding-top: 25px;
+    padding-bottom: 25px;
+    float: right;
+    overflow: hidden;
+}
+
+.banner {
+    position: relative;
+    text-align: center;
+}
+
+.title {
+    font-family: "pixelFont";
+    padding-top: 40px;
+    font-weight: bold;
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4vw;
+    color: rgb(255, 255, 255)
+}
+
+@font-face {
+    font-family: pixelFont;
+    src: url(VCR_OSD_MONO_1.001.ttf);
+}
+
+.videoControl {
+    float: left;
+    width: 100%;
+    margin-bottom: 20px;
+    box-shadow: 7px 7px 5px black;
+}
+
+#gfg {
+    white-space: pre-wrap;
+    padding: 15px;
+}
+
+.mainBox {
+    position: relative;
+    box-sizing: border-box;
+    margin-left: 55px;
+    margin-right: 55px;
+}
+
+.leftBox {
+    float: left;
+    width: 49.25%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    font-size: 20px;
+    box-shadow: 7px 7px 5px black;
+    background-color: rgb(96, 104, 135);
+    margin-bottom: 55px;
+}
+
+.middleBox {
+    float: left;
+    width: 1.5%;
+    height: 100%;
+}
+
+.rightBox {
+    float: right;
+    width: 49.25%;
+}
+
+.pagination {
+    text-align: center;
+    margin: 20px;
+}
+
+.pagination a {
+    color: rgb(205, 206, 207);
+    text-decoration: none;
+    padding: 9px 12px;
+    text-align: auto;
+    overflow: hidden;
+    font-size: 1vw;
+    width: 15px;
+    display: inline-block;
+    font-family: "Mooli", arial;
+    background-color: rgb(18, 18, 47);
+    margin-left: -2px;
+    margin-right: -2px;
+}
+
+.pagination a.active {
+    background-color: rgb(44, 35, 91);
+    color: rgb(255, 255, 255);
+}
+
+.pagination a:hover:not(.active) {
+    background-color: rgb(17, 4, 23);
+}
+
+#countLabel {
+    display: block;
+    text-align: center;
+    font-size: 50px;
+    color: rgb(205, 206, 207);
+}
+
+.counter {
+    position: relative;
+    text-align: center;
+}
+
+#decreaseBtn,
+#resetBtn,
+#increaseBtn {
+    font-family: verdana;
+    font-size: 15px;
+    color: rgb(205, 206, 207);
+    padding: 15px;
+    border: 0px;
+    text-decoration: none;
+    transition: background-color 0.4s ease-in-out;
+    max-width: 100%;
+    background-color: rgb(18, 18, 47);
+}

@@ -185,7 +185,7 @@ h3 {
     padding: 20px;
     height: 42.5%;
     margin: 0px;
-    background-color: hsl(242, 66%, 20%);   
+    background-color: hsl(242, 66%, 20%);
     text-align: center;
     font-family: "Mooli", arial;
     font-size: 22px;
@@ -199,7 +199,7 @@ h3 {
     font-size: 1em;
     padding: 20px;
     margin-left: 1.5vw;
-    background-color: hsl(242, 66%, 20%);    
+    background-color: hsl(242, 66%, 20%);
     text-align: center;
     height: 62.5%;
     font-family: "Mooli", arial;
@@ -216,7 +216,7 @@ h3 {
     margin-left: 1.5vw;
     margin-right: 1.5vw;
     height: 82.5%;
-    background-color: hsl(242, 66%, 20%);    
+    background-color: hsl(242, 66%, 20%);
     text-align: center;
     font-family: "Mooli", arial;
     font-size: 22px;
@@ -229,7 +229,7 @@ h3 {
     box-sizing: border-box;
     padding: 20px 20px 20px 0vw;
     font-size: 8em;
-    background-color: rgb(78, 92, 146);    
+    background-color: rgb(78, 92, 146);
     width: 50%;
     height: 100vh;
     display: flex;
@@ -282,7 +282,7 @@ h3 {
     display: flex;
 }
 
-.secondBoxContainer h3{
+.secondBoxContainer h3 {
     background-color: rgb(53, 57, 74);
     margin: 0px;
     font-size: 3vh;
@@ -291,7 +291,7 @@ h3 {
 
 .thirdBoxContainer {
     height: 100vh;
-    background-color: blueviolet;
+    background-color: hsl(209, 28%, 11%);
 }
 
 .navbar {

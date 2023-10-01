@@ -1,7 +1,8 @@
 p::selection,
 .logoName::selection,
 .navbar a::selection,
-h3::selection, #firstBoxLeft::selection{
+h3::selection,
+#firstBoxLeft::selection {
     background-color: rgb(30, 42, 53);
 }
 
@@ -14,20 +15,6 @@ h3::selection, #firstBoxLeft::selection{
 body {
     margin: 0px;
     background-color: hsl(209, 28%, 16%);
-}   
-
-main p {
-    margin-top: 0px;
-    background-color: rgb(96, 104, 135);
-    margin-left: 55px;
-    margin-right: 55px;
-    padding: 20px;
-    text-indent: 50px;
-    color: rgb(255, 255, 255);
-    font-family: "Mooli", arial;
-    font-size: 18px;
-    box-shadow: 7px 7px 5px black;
-    clear: both;
 }
 
 h3 {
@@ -42,30 +29,30 @@ h3 {
     font-size: 20px;
     box-shadow: 7px 7px 5px black;
     font-family: "pixelFont";
-
 }
 
 #HTMLCSS {
     text-align: center;
     background-color: rgb(96, 104, 135);
     margin: 20px;
-    margin-left: 40%;
-    margin-right: 40%;
+    margin-left: 30%;
+    margin-right: 30%;
     padding: 15px;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
     font-size: 20px;
     box-shadow: 7px 7px 5px black;
     font-family: "pixelFont";
-
 }
 
 .firstBoxContainer {
     display: flex;
     height: 130vh;
+    padding: auto;
     flex-direction: column;
     justify-content: space-evenly;
     background-color: hsl(209, 28%, 11%);
+
 }
 
 .firstBoxContainer h3 {
@@ -83,7 +70,9 @@ h3 {
     height: 33.33%;
 }
 
-#firstBoxLeft::-webkit-scrollbar, #secondBoxRight::-webkit-scrollbar, #thirdBoxLeft::-webkit-scrollbar {
+#firstBoxLeft::-webkit-scrollbar,
+#secondBoxRight::-webkit-scrollbar,
+#thirdBoxLeft::-webkit-scrollbar {
     display: none;
 }
 
@@ -99,7 +88,6 @@ h3 {
     overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    
 }
 
 #firstBoxPicture {
@@ -108,7 +96,6 @@ h3 {
     margin: 20px 20px 10px 0px;
     box-shadow: 7px 7px 5px black;
     width: 35%;
-
 }
 
 .secondBox {
@@ -128,6 +115,7 @@ h3 {
     font-size: 22px;
     margin: 10px 20px 10px;
     box-shadow: 7px 7px 5px black;
+    overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
@@ -145,7 +133,6 @@ h3 {
     text-align: center;
     box-sizing: border-box;
     height: 33.33%;
-
 }
 
 #thirdBoxLeft {
@@ -157,6 +144,7 @@ h3 {
     font-size: 22px;
     margin: 10px 20px 20px 20px;
     box-shadow: 7px 7px 5px black;
+    overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
@@ -167,6 +155,143 @@ h3 {
     margin: 10px 20px 20px 0px;
     box-shadow: 7px 7px 5px black;
     width: 35%;
+}
+
+.secondBoxContainer {
+    display: flex;
+    height: 100vh;
+    background-color: rgb(15, 13, 64);
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-content: space-evenly;
+    box-sizing: border-box;
+}
+
+.boxLeft {
+    box-sizing: border-box;
+    padding: 20px 0px 20px 20px;
+    font-size: 8em;
+    background-color: rgb(78, 92, 146);
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    text-align: center;
+
+}
+
+#boxOne {
+    width: 33.33%;
+    font-size: 1em;
+    padding: 20px;
+    height: 42.5%;
+    margin: 0px;
+    background-color: hsl(242, 66%, 20%);   
+    text-align: center;
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    box-shadow: 7px 7px 5px black;
+    align-items: flex-start;
+    display: flex;
+}
+
+#boxTwo {
+    width: 33.33%;
+    font-size: 1em;
+    padding: 20px;
+    margin-left: 1.5vw;
+    background-color: hsl(242, 66%, 20%);    
+    text-align: center;
+    height: 62.5%;
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    box-shadow: 7px 7px 5px black;
+    align-items: flex-start;
+    display: flex;
+}
+
+#boxThree {
+    width: 33.33%;
+    font-size: 1em;
+    padding: 20px;
+    margin-left: 1.5vw;
+    margin-right: 1.5vw;
+    height: 82.5%;
+    background-color: hsl(242, 66%, 20%);    
+    text-align: center;
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    box-shadow: 7px 7px 5px black;
+    align-items: flex-start;
+    display: flex;
+}
+
+.boxRight {
+    box-sizing: border-box;
+    padding: 20px 20px 20px 0vw;
+    font-size: 8em;
+    background-color: rgb(78, 92, 146);    
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    text-align: center;
+    align-items: flex-end;
+}
+
+#boxFour {
+    width: 33.33%;
+    font-size: 1em;
+    padding: 20px;
+    height: 82.5%;
+    margin: 0px;
+    background-color: hsl(242, 66%, 20%);
+    text-align: center;
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    box-shadow: 7px 7px 5px black;
+    align-items: flex-end;
+    display: flex;
+}
+
+#boxFive {
+    width: 33.33%;
+    font-size: 1em;
+    height: 62.5%;
+    padding: 20px;
+    margin-left: 1.5vw;
+    background-color: hsl(242, 66%, 20%);
+    text-align: center;
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    box-shadow: 7px 7px 5px black;
+    align-items: flex-end;
+    display: flex;
+}
+
+#boxSix {
+    width: 33.33%;
+    font-size: 1em;
+    padding: 20px;
+    margin-left: 1.5vw;
+    background-color: hsl(242, 66%, 20%);
+    text-align: center;
+    height: 42.5%;
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    box-shadow: 7px 7px 5px black;
+    align-items: flex-end;
+    display: flex;
+}
+
+.secondBoxContainer h3{
+    background-color: rgb(53, 57, 74);
+    margin: 0px;
+    font-size: 3vh;
+    width: 100%;
+}
+
+.thirdBoxContainer {
+    height: 100vh;
+    background-color: blueviolet;
 }
 
 .navbar {
@@ -235,7 +360,6 @@ h3 {
 
 .navbar a:hover {
     background-color: rgb(17, 4, 23);
-
 }
 
 .navbar a:active {
@@ -245,21 +369,18 @@ h3 {
 }
 
 @media only screen and (max-width: 960px) {
-
     .logoName {
         display: none;
     }
 }
 
 @media only screen and (max-width: 805px) {
-
     .logoBox {
         display: none;
     }
 }
 
 @media only screen and (max-width: 755px) {
-
     .navbar li {
         width: 100%;
         text-align: right;
@@ -273,9 +394,16 @@ h3 {
     overflow: hidden;
 }
 
-.banner {
+.bannerContainer {
+    height: 100%;
     position: relative;
     text-align: center;
+}
+
+.titleImage {
+
+    width: 100%;
+    height: 100vh;
 }
 
 .title {

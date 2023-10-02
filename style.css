@@ -26,7 +26,7 @@ h3 {
     padding: 15px;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
-    font-size: 20px;
+    font-size: 3vh;
     box-shadow: 7px 7px 5px black;
     font-family: "pixelFont";
 }
@@ -40,7 +40,7 @@ h3 {
     padding: 15px;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
-    font-size: 20px;
+    font-size: 3vh;
     box-shadow: 7px 7px 5px black;
     font-family: "pixelFont";
 }
@@ -82,7 +82,7 @@ h3 {
     width: 65%;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
-    font-size: 22px;
+    font-size: 2.7vh;
     margin: 20px 20px 10px 20px;
     box-shadow: 7px 7px 5px black;
     overflow: auto;
@@ -112,7 +112,7 @@ h3 {
     width: 65%;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
-    font-size: 22px;
+    font-size: 2.7vh;
     margin: 10px 20px 10px;
     box-shadow: 7px 7px 5px black;
     overflow: auto;
@@ -141,7 +141,7 @@ h3 {
     width: 65%;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
-    font-size: 22px;
+    font-size: 2.7vh;
     margin: 10px 20px 20px 20px;
     box-shadow: 7px 7px 5px black;
     overflow: auto;
@@ -176,7 +176,7 @@ h3 {
     display: none;
 }
 
-.boxLeft {
+.boxTop {
     box-sizing: border-box;
     width: 100%;
     height: 50%;
@@ -184,6 +184,13 @@ h3 {
     text-align: center;
     position: relative;
     padding: 20px 20px 0px 20px;
+}
+
+#boxTopPic {
+    top: 50%;
+    margin-top: 20px;
+    width: 100%;
+    height: auto;
 }
 
 #boxOne {
@@ -195,18 +202,13 @@ h3 {
     box-shadow: 7px 7px 5px black;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
-    font-size: 22px;
+    font-size: 2.7vh;
     overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
 
-#boxOnePic{
-    top: 50%; 
-    margin-top: 20px;
-    width: 100%; 
-    height: auto;
-}
+
 
 #boxTwo {
     width: 33.33%;
@@ -216,7 +218,7 @@ h3 {
     margin: 0px 20px 0px 20px;
     height: 77.5%;
     font-family: "Mooli", arial;
-    font-size: 22px;
+    font-size: 2.7vh;
     box-shadow: 7px 7px 5px black;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
@@ -236,13 +238,13 @@ h3 {
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
     margin: 0px 00px 0px 0px;
-    font-size: 22px;
+    font-size: 2.7vh;
     overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
 
-.boxRight {
+.boxBot {
     box-sizing: border-box;
     width: 100%;
     height: 50%;
@@ -253,6 +255,13 @@ h3 {
     align-items: flex-end;
 }
 
+#boxBotPic {
+    top: 50%;
+    margin-bottom: 20px;
+    width: 100%;
+    height: auto;
+}
+
 #boxFour {
     width: 33.33%;
     padding: 20px;
@@ -260,13 +269,13 @@ h3 {
     background-color: hsl(242, 66%, 20%);
     text-align: center;
     font-family: "Mooli", arial;
-    box-shadow: 7px 7px 5px black;
-    align-items: flex-end;
     display: flex;
+    flex-direction: column-reverse;
+    box-shadow: 7px 7px 5px black;
     color: rgb(255, 255, 255);
     margin: 0px 20px 0px 0px;
     font-family: "Mooli", arial;
-    font-size: 22px;
+    font-size: 2.7vh;
     overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -279,13 +288,13 @@ h3 {
     background-color: hsl(242, 66%, 20%);
     text-align: center;
     font-family: "Mooli", arial;
-    box-shadow: 7px 7px 5px black;
-    align-items: flex-end;
     display: flex;
+    flex-direction: column-reverse;
+    box-shadow: 7px 7px 5px black;
     color: rgb(255, 255, 255);
     margin: 0px 20px 0px 0px;
     font-family: "Mooli", arial;
-    font-size: 22px;
+    font-size: 2.7vh;
     overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -298,29 +307,27 @@ h3 {
     text-align: center;
     height: 57.5%;
     font-family: "Mooli", arial;
-    box-shadow: 7px 7px 5px black;
-    align-items: flex-end;
     display: flex;
+    flex-direction: column-reverse;
+    box-shadow: 7px 7px 5px black;
     color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
-    font-size: 22px;
+    font-size: 2.7vh;
     overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
-.secondBoxContainer .boxLeft h3{
+
+.secondBoxContainer .boxTop h3 {
     background-color: rgb(53, 57, 74);
     margin: 0px;
     font-size: 3vh;
-   
-    
 }
-.secondBoxContainer .boxRight h3{
+
+.secondBoxContainer .boxBot h3 {
     background-color: rgb(53, 57, 74);
     margin: 0px;
     font-size: 3vh;
-    width: 100%;
-    
 }
 
 .thirdBoxContainer {
@@ -509,7 +516,7 @@ h3 {
     padding: 9px 12px;
     text-align: auto;
     overflow: hidden;
-    font-size: 1vw;
+    font-size: 2vh;
     width: 15px;
     display: inline-block;
     font-family: "Mooli", arial;

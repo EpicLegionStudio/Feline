@@ -159,7 +159,7 @@ h3 {
 
 .secondBoxContainer {
     display: flex;
-    height: 100vh;
+    height: 150vh;
     background-color: rgb(78, 92, 146);
     flex-wrap: wrap;
     justify-content: space-evenly;
@@ -167,124 +167,160 @@ h3 {
     box-sizing: border-box;
 }
 
+#boxOne::-webkit-scrollbar,
+#boxTwo::-webkit-scrollbar,
+#boxThree::-webkit-scrollbar,
+#boxFour::-webkit-scrollbar,
+#boxFive::-webkit-scrollbar,
+#boxSix::-webkit-scrollbar {
+    display: none;
+}
+
 .boxLeft {
     box-sizing: border-box;
-    padding: 20px 0px 20px 20px;
-    font-size: 8em;
-    width: 50%;
-    height: 100vh;
+    width: 100%;
+    height: 50%;
     display: flex;
     text-align: center;
-
+    position: relative;
+    padding: 20px 20px 0px 20px;
 }
 
 #boxOne {
     width: 33.33%;
-    font-size: 1em;
     padding: 20px;
-    height: 42.5%;
-    margin: 0px;
+    height: 57.5%;
     background-color: hsl(242, 66%, 20%);
-    text-align: center;
+    font-family: "Mooli", arial;
+    box-shadow: 7px 7px 5px black;
+    color: rgb(255, 255, 255);
     font-family: "Mooli", arial;
     font-size: 22px;
-    box-shadow: 7px 7px 5px black;
-    align-items: flex-start;
-    display: flex;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#boxOnePic{
+    top: 50%; 
+    margin-top: 20px;
+    width: 100%; 
+    height: auto;
 }
 
 #boxTwo {
     width: 33.33%;
-    font-size: 1em;
     padding: 20px;
-    margin-left: 1.5vw;
     background-color: hsl(242, 66%, 20%);
     text-align: center;
-    height: 62.5%;
+    margin: 0px 20px 0px 20px;
+    height: 77.5%;
     font-family: "Mooli", arial;
     font-size: 22px;
     box-shadow: 7px 7px 5px black;
-    align-items: flex-start;
-    display: flex;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 #boxThree {
     width: 33.33%;
-    font-size: 1em;
     padding: 20px;
-    margin-left: 1.5vw;
-    margin-right: 1.5vw;
-    height: 82.5%;
+    height: 97.5%;
     background-color: hsl(242, 66%, 20%);
     text-align: center;
     font-family: "Mooli", arial;
-    font-size: 22px;
     box-shadow: 7px 7px 5px black;
-    align-items: flex-start;
-    display: flex;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    margin: 0px 00px 0px 0px;
+    font-size: 22px;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .boxRight {
     box-sizing: border-box;
-    padding: 1.5vw 20px 20px 0vw;
-    font-size: 8em;
-    width: 50%;
-    height: 100vh;
+    width: 100%;
+    height: 50%;
     display: flex;
     text-align: center;
+    position: relative;
+    padding: 0px 20px 20px 20px;
     align-items: flex-end;
 }
 
 #boxFour {
     width: 33.33%;
-    font-size: 1em;
     padding: 20px;
-    height: 82.5%;
-    margin: 0px;
+    height: 97.5%;
     background-color: hsl(242, 66%, 20%);
     text-align: center;
     font-family: "Mooli", arial;
-    font-size: 22px;
     box-shadow: 7px 7px 5px black;
     align-items: flex-end;
     display: flex;
+    color: rgb(255, 255, 255);
+    margin: 0px 20px 0px 0px;
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 #boxFive {
     width: 33.33%;
-    font-size: 1em;
-    height: 62.5%;
+    height: 77.5%;
     padding: 20px;
-    margin-left: 1.5vw;
     background-color: hsl(242, 66%, 20%);
     text-align: center;
     font-family: "Mooli", arial;
-    font-size: 22px;
     box-shadow: 7px 7px 5px black;
     align-items: flex-end;
     display: flex;
+    color: rgb(255, 255, 255);
+    margin: 0px 20px 0px 0px;
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 #boxSix {
     width: 33.33%;
-    font-size: 1em;
     padding: 20px;
-    margin-left: 1.5vw;
     background-color: hsl(242, 66%, 20%);
     text-align: center;
-    height: 42.5%;
+    height: 57.5%;
     font-family: "Mooli", arial;
-    font-size: 22px;
     box-shadow: 7px 7px 5px black;
     align-items: flex-end;
     display: flex;
+    color: rgb(255, 255, 255);
+    font-family: "Mooli", arial;
+    font-size: 22px;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
-
-.secondBoxContainer h3 {
+.secondBoxContainer .boxLeft h3{
+    background-color: rgb(53, 57, 74);
+    margin: 0px;
+    font-size: 3vh;
+   
+    
+}
+.secondBoxContainer .boxRight h3{
     background-color: rgb(53, 57, 74);
     margin: 0px;
     font-size: 3vh;
     width: 100%;
+    
 }
 
 .thirdBoxContainer {
@@ -399,7 +435,6 @@ h3 {
 }
 
 .titleImage {
-
     width: 100%;
     height: 100vh;
 }
@@ -513,7 +548,5 @@ h3 {
     padding: 15px;
     border: 0px;
     text-decoration: none;
-    transition: background-color 0.4s ease-in-out;
-    max-width: 100%;
     background-color: rgb(18, 18, 47);
 }

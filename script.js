@@ -56,6 +56,7 @@ document.getElementById("submitButton").onclick = function(){
 
 }
 */
+
 let count = 0;
 
 document.getElementById("decreaseBtn").onclick = function(){
@@ -85,3 +86,52 @@ document.getElementById("rollButton").onclick = function(){
     document.getElementById("zlabel").innerHTML = z;
 }
 
+document.getElementById("myButton").onclick = function(){
+
+    const myCheckBox = document.getElementById("myCheckBox");
+    const visaBtn = document.getElementById("visaBtn");
+    const mastercardBtn = document.getElementById("mastercardBtn");
+    const paypalBtn = document.getElementById("paypalBtn");
+    if(myCheckBox.checked){
+        console.log("You are subscribed");
+    }
+    else{
+        console.log("You are not subscribed");
+    }
+
+    if(visaBtn.checked){
+        console.log("You are paying with a Visa!");
+    }
+    else if(mastercardBtn.checked){
+        console.log("You are paying with a MasterCard!");
+    }
+    else if(paypalBtn.checked){
+        console.log("You are paying with PayPal!");
+    }
+    else{
+        console.log("You must select a payment type!");
+    }
+    
+}
+
+let grade = 95;
+
+switch(true){
+    case grade >= 90:
+        console.log("You did great!");
+        break;
+    case grade >= 80:
+        console.log("You did good!");
+        break;
+    case grade >= 70:        
+    console.log("You did OK!");
+        break;
+    case grade >= 60:
+        console.log("You passed!");
+        break;
+    case grade >= 50:
+        console.log("You failed!");
+        break;
+    default:
+        console.log(grade, "Grade is not a letter grade!");
+}

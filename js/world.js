@@ -358,9 +358,22 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
     };
   }
 
+  // swap a cat's coat (a new colour picked on its card)
+  function setLook(id, look) {
+    const c = placed.find((x) => x.id === id);
+    if (!c) return;
+    c.holder.remove(c.model.group);
+    c.model.dispose();
+    c.model = buildCat(look, c.id);
+    c.model.group.scale.setScalar(CAT_SCALE * c.model.size);
+    c.model.group.rotation.y = c.yaw || 0;
+    c.holder.add(c.model.group);
+  }
+
   return {
     focus,
     unfocus,
+    setLook,
     hop: () => focused && focused.model.hop(),
   };
 }

@@ -94,10 +94,19 @@ Add an object to `data/cats.json`:
     "shortTail": false, "longTail": false, "tailThick": 1, "tailTip": null, "tailColor": null,
     "bobTail": false, "noTail": false, "plume": false, // pom-pom tail; tailless (Manx); bushy plume
     "ringTail": false, "legRings": false, "tailTuft": false,
-    "size": 1
-  }
+    "size": 1,
+    "patchy": 1                        // more, bigger patches (tortoiseshells)
+  },
+  "colors": [                          // the coat colours a visitor can pick on the card
+    { "name": "White" },               // the first is `look` as it is
+    { "name": "Black", "fur": "#453e43", "pattern": null },  // the rest override `look`; null removes a feature
+    { "name": "Calico", "fur": "#f6f4f0", "patches": ["#d9822b", "#2b2421"] }
+  ],
+  "colorNote": "Optional: shown under the swatches, e.g. for a breed that comes in one colour only."
 }
 ```
+
+The picked colour is remembered in the browser (`localStorage`, key `feline-colours`).
 
 The model is generated from `look`, so a new cat needs no 3D files. Only `fur` is required; leave out anything that does not apply. To use hand-made models later, load
 `.glb` files with Three.js's `GLTFLoader` in `js/world.js` where the cats are placed.

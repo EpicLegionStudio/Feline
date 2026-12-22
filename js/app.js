@@ -25,7 +25,35 @@ try {
   throw err;
 }
 
-const world = createWorld($('#scene'), cats, {
+// ---- coat colours: each breed lists its colours; the one you pick is remembered on this device ----
+const STORE = 'feline-colours';
+let chosen = {};
+try { chosen = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { chosen = {}; }
+const coloursOf = (c) => c.colors || [{ name: 'Standard' }];
+const colourIndex = (c) => Math.max(0, coloursOf(c).findIndex((v) => v.name === chosen[c.id]));
+function lookOf(c, i = colourIndex(c)) {
+  const { name, ...over } = coloursOf(c)[i];
+  return { ...c.look, ...over };
+}
+// a little picture of a coat for its swatch button
+function swatchCss(look) {
+  const { fur, mark, patches, pattern } = look;
+  if (patches) return `linear-gradient(135deg, ${fur} 0 40%, ${patches[0]} 40% 68%, ${patches[1] || fur} 68%)`;
+  if (pattern === 'points') return `radial-gradient(circle at 50% 60%, ${mark} 0 30%, ${fur} 62%)`;
+  if (pattern === 'van') return `linear-gradient(${mark} 0 30%, ${fur} 30%)`;
+  if (look.shade) return `linear-gradient(${look.shade}, ${fur} 75%)`;
+  if (mark && pattern) return `repeating-linear-gradient(135deg, ${fur} 0 5px, ${mark} 5px 8px)`;
+  return fur;
+}
+function pickColour(c, i) {
+  chosen[c.id] = coloursOf(c)[i].name;
+  try { localStorage.setItem(STORE, JSON.stringify(chosen)); } catch { /* private mode: keep it for this visit */ }
+  world.setLook(c.id, lookOf(c, i));
+  renderInfo(c);
+  renderList();
+}
+
+const world = createWorld($('#scene'), cats.map((c) => ({ ...c, look: lookOf(c) })), {
   labels: $('#labels'),
   onPick: (id) => { location.hash = `#/cat/${id}`; },
   onBack: () => { location.hash = '#/'; },
@@ -39,7 +67,7 @@ function renderList() {
   listEl.innerHTML = items.length
     ? items.map((c) => `
       <li><a href="#/cat/${esc(c.id)}" class="${c.id === current?.id ? 'active' : ''}">
-        <span class="swatch" style="background:${esc(c.look.fur)}"></span>
+        <span class="swatch" style="background:${esc(swatchCss(lookOf(c)))}"></span>
         <span class="name">${esc(c.name)}</span>
       </a></li>`).join('')
     : '<li class="empty">No cats match that search.</li>';
@@ -57,6 +85,14 @@ function renderInfo(c) {
     </dl>
     ${c.placeNote ? `<p class="note">${esc(c.placeNote)}</p>` : ''}
     <ul class="tags">${(c.temperament || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="colours">
+      <div class="colours-head"><span>Colour</span><b>${esc(coloursOf(c)[colourIndex(c)].name)}</b></div>
+      <div class="swatches">${coloursOf(c).map((v, i) => `
+        <button class="colour${i === colourIndex(c) ? ' on' : ''}" data-colour="${i}" title="${esc(v.name)}"
+          aria-label="${esc(v.name)}" aria-pressed="${i === colourIndex(c)}" style="background:${esc(swatchCss(lookOf(c, i)))}"></button>`).join('')}
+      </div>
+      ${c.colorNote ? `<p class="note">${esc(c.colorNote)}</p>` : ''}
+    </div>
     <p class="about">${esc(c.about)}</p>
     ${c.funFact ? `<p class="fact"><b>Fun fact:</b> ${esc(c.funFact)}</p>` : ''}
     <div class="actions">
@@ -105,6 +141,7 @@ infoEl.addEventListener('click', (e) => {
   const btn = e.target.closest('button');
   if (!btn) return;
   if (btn.dataset.step) step(Number(btn.dataset.step));
+  if (btn.dataset.colour && current) pickColour(current, Number(btn.dataset.colour));
   if ('pet' in btn.dataset) world.hop();
   if ('close' in btn.dataset) location.hash = '#/';
 });

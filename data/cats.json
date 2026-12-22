@@ -10,7 +10,13 @@
     "temperament": ["Active", "Curious", "Playful"],
     "about": "A lithe, athletic cat with a warm ticked coat: every hair is banded with several colours, which gives it a shimmering, wild look. Abyssinians are busy explorers that love heights and want to be involved in everything you do.",
     "funFact": "A cat named Zula, brought to England from Abyssinia in 1868, is often called the breed's founder.",
-    "look": { "fur": "#c47a3f", "mark": "#5a3018", "pattern": "ticked", "eyes": "#c9a227", "eyeliner": "#3a2010", "spectacles": "#e6c39a", "muzzle": "#ecd0a8", "nose": "#c0603c", "earScale": 1.3, "slim": true, "wedge": 0.2, "tailTip": "#3a2010" }
+    "look": { "fur": "#c47a3f", "mark": "#5a3018", "pattern": "ticked", "eyes": "#c9a227", "eyeliner": "#3a2010", "spectacles": "#e6c39a", "muzzle": "#ecd0a8", "nose": "#c0603c", "earScale": 1.3, "slim": true, "wedge": 0.2, "tailTip": "#3a2010" },
+    "colors": [
+      { "name": "Ruddy" },
+      { "name": "Red", "fur": "#d4864e", "mark": "#8a4a24", "tailTip": "#7a3a18", "eyeliner": "#6a3418" },
+      { "name": "Blue", "fur": "#b4a49a", "mark": "#5e6670", "tailTip": "#4e5660", "eyeliner": "#4e5660", "spectacles": "#e4dad2", "muzzle": "#e4dad2" },
+      { "name": "Fawn", "fur": "#e0bfa0", "mark": "#b08a6e", "tailTip": "#a07a60", "eyeliner": "#a07a60", "spectacles": "#f2e2d0", "muzzle": "#f2e2d0" }
+    ]
   },
   {
     "id": "american-bobtail",
@@ -22,7 +28,13 @@
     "temperament": ["Playful", "Adaptable", "Devoted"],
     "about": "A sturdy, athletic cat with a naturally short, expressive tail, about a third to half the usual length. Bobtails have a wild look but an easygoing, dog-like nature, and they're known for coping well with travel and new people.",
     "funFact": "The breed began with Yodie, a short-tailed tabby kitten a couple from Iowa found while on holiday in Arizona.",
-    "look": { "fur": "#9c7a52", "mark": "#3e2c1c", "pattern": "tabby", "muzzle": "#e9dcc4", "eyes": "#c9b03a", "bobTail": true, "stocky": true, "cheekFluff": true, "longHair": true, "ruff": "#b3946c" }
+    "look": { "fur": "#9c7a52", "mark": "#3e2c1c", "pattern": "tabby", "muzzle": "#e9dcc4", "eyes": "#c9b03a", "bobTail": true, "stocky": true, "cheekFluff": true, "longHair": true, "ruff": "#b3946c" },
+    "colors": [
+      { "name": "Brown tabby" },
+      { "name": "Silver tabby", "fur": "#c4c6ca", "mark": "#2e2e32", "ruff": "#d8d9dc", "muzzle": "#ececee" },
+      { "name": "Red tabby", "fur": "#e0a060", "mark": "#b05a24", "ruff": "#e8b27a", "muzzle": "#f6e4c8" },
+      { "name": "Black & white", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": "#f6f4f0", "whiteCheeks": true, "mittens": "#f6f4f0", "patches": null, "ruff": "#f6f4f0", "eyes": "#e0a030" }
+    ]
   },
   {
     "id": "american-curl",
@@ -34,7 +46,13 @@
     "temperament": ["Friendly", "Playful", "People-oriented"],
     "about": "Its ears curl back in a graceful arc, the result of a natural mutation. Kittens are born with straight ears that start curling within about a week. Curls stay playful well into adulthood and are often called the 'Peter Pan' of cats.",
     "funFact": "Every American Curl descends from Shulamith, a stray long-haired black kitten taken in by a family in Lakewood, California, in 1981.",
-    "look": { "fur": "#a8865e", "mark": "#3e2c1c", "pattern": "tabby", "muzzle": "#fbf6ee", "whiteCheeks": true, "mittens": "#fbf6ee", "eyes": "#d9a43a", "earCurl": true, "earScale": 1.2, "earSet": [0.31, 0.47, 0.2] }
+    "look": { "fur": "#a8865e", "mark": "#3e2c1c", "pattern": "tabby", "muzzle": "#fbf6ee", "whiteCheeks": true, "mittens": "#fbf6ee", "eyes": "#d9a43a", "earCurl": true, "earScale": 1.2, "earSet": [0.31, 0.47, 0.2] },
+    "colors": [
+      { "name": "Brown tabby & white" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "eyes": "#e0a030" },
+      { "name": "Seal point", "fur": "#efe3cf", "pattern": "points", "mark": "#3e2a20", "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "eyes": "#4f9ef0", "nose": "#4a3228" },
+      { "name": "Calico", "fur": "#fbf8f2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": ["#d9822b", "#2b2421"] }
+    ]
   },
   {
     "id": "american-shorthair",
@@ -46,7 +64,14 @@
     "temperament": ["Easygoing", "Friendly", "Steady"],
     "about": "Descended from the working cats that came over with early European settlers to keep ships and farms free of mice. The American Shorthair is solid and muscular with a round face, and it's best known in silver classic tabby: bold black swirls on silver.",
     "funFact": "Cats are said to have sailed on the Mayflower in 1620 to keep the mice down on board.",
-    "look": { "fur": "#c9ccd0", "mark": "#2a2a2e", "pattern": "tabby", "tabbyStyle": "classic", "eyes": "#8fbf3a", "eyeShape": "round", "nose": "#b07070", "round": true, "stocky": true, "earScale": 0.95, "tailThick": 1.3 }
+    "look": { "fur": "#c9ccd0", "mark": "#2a2a2e", "pattern": "tabby", "tabbyStyle": "classic", "eyes": "#8fbf3a", "eyeShape": "round", "nose": "#b07070", "round": true, "stocky": true, "earScale": 0.95, "tailThick": 1.3 },
+    "colors": [
+      { "name": "Silver tabby" },
+      { "name": "Brown tabby", "fur": "#a7835a", "mark": "#3a2818", "eyes": "#d9a43a" },
+      { "name": "Red tabby", "fur": "#e3a05c", "mark": "#b0602a", "eyes": "#d9822a", "nose": "#e08870" },
+      { "name": "Cream tabby", "fur": "#f0d6b0", "mark": "#d0a070", "eyes": "#d9822a", "nose": "#e0a090" },
+      { "name": "Blue", "fur": "#8c96a2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "eyes": "#e0882a", "nose": "#6c7480" }
+    ]
   },
   {
     "id": "american-wirehair",
@@ -58,7 +83,13 @@
     "temperament": ["Easygoing", "Affectionate", "Playful"],
     "about": "A natural mutation gave the first Wirehair a coat that feels springy and crimped, like coarse wool. Even its whiskers are bent. Apart from the coat it's built like an American Shorthair: round-headed, sturdy and relaxed.",
     "funFact": "The breed started with one red-and-white kitten, born in a farmhouse litter in Verona, New York, in 1966.",
-    "look": { "fur": "#fbf4ea", "patches": ["#d0773a"], "curly": "wire", "eyes": "#d9a43a", "eyeShape": "round", "round": true, "stocky": true, "accent": "#f0a8a8" }
+    "look": { "fur": "#fbf4ea", "patches": ["#d0773a"], "curly": "wire", "eyes": "#d9a43a", "eyeShape": "round", "round": true, "stocky": true, "accent": "#f0a8a8" },
+    "colors": [
+      { "name": "Red & white" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "nose": "#2a2426" },
+      { "name": "White", "fur": "#fbfaf6", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "eyes": "#4f9ef0" },
+      { "name": "Brown tabby", "fur": "#9c7a52", "pattern": "tabby", "mark": "#3e2c1c", "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null }
+    ]
   },
   {
     "id": "balinese",
@@ -70,7 +101,13 @@
     "temperament": ["Vocal", "Affectionate", "Clever"],
     "about": "Essentially a longhaired Siamese, with the same colourpoints, blue eyes and talkative nature, but a silky medium-length coat and a beautiful plumed tail. It has no thick undercoat, so it mats less than many longhairs.",
     "funFact": "The name is a nod to the graceful dancers of Bali, not to any real link with the island.",
-    "look": { "fur": "#efeae4", "mark": "#6b7285", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "almond", "accent": "#d9a0a8", "nose": "#6b7285", "earScale": 1.15, "earSet": [0.32, 0.45, 0.6], "wedge": 0.55, "slim": true, "longHair": true, "ruff": "#f4f0ea", "plume": true, "tailThick": 1.3 }
+    "look": { "fur": "#efeae4", "mark": "#6b7285", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "almond", "accent": "#d9a0a8", "nose": "#6b7285", "earScale": 1.15, "earSet": [0.32, 0.45, 0.6], "wedge": 0.55, "slim": true, "longHair": true, "ruff": "#f4f0ea", "plume": true, "tailThick": 1.3 },
+    "colors": [
+      { "name": "Blue point" },
+      { "name": "Seal point", "fur": "#efe3cf", "mark": "#3e2a20", "nose": "#4a3228" },
+      { "name": "Chocolate point", "fur": "#f6ecdf", "mark": "#7a5440", "nose": "#8a5a48" },
+      { "name": "Lilac point", "fur": "#f6f2ee", "mark": "#aa9ca4", "nose": "#b89aa4" }
+    ]
   },
   {
     "id": "bengal",
@@ -82,7 +119,12 @@
     "temperament": ["Energetic", "Curious", "Athletic"],
     "about": "Bred from domestic cats crossed with the wild Asian leopard cat, Bengals have a glittery, spotted or rosetted coat that looks like a tiny leopard's. They're very active and need lots of play and climbing space.",
     "funFact": "Many Bengals love water and will happily paw at a running tap.",
-    "look": { "fur": "#e0a556", "mark": "#3a2414", "pattern": "spots", "rosettes": "filled", "faceStripes": true, "eyes": "#8fbf3a", "muzzle": "#f3e2c2", "tailTip": "#2a1a10" }
+    "look": { "fur": "#e0a556", "mark": "#3a2414", "pattern": "spots", "rosettes": "filled", "faceStripes": true, "eyes": "#8fbf3a", "muzzle": "#f3e2c2", "tailTip": "#2a1a10" },
+    "colors": [
+      { "name": "Brown spotted" },
+      { "name": "Snow", "fur": "#f0ebe0", "mark": "#8a7660", "muzzle": "#fbf8f2", "eyes": "#4f9ef0", "tailTip": "#6a5640" },
+      { "name": "Silver", "fur": "#d4d4d2", "mark": "#222224", "muzzle": "#ececea", "tailTip": "#1a1a1c" }
+    ]
   },
   {
     "id": "birman",
@@ -95,7 +137,13 @@
     "temperament": ["Gentle", "Quiet", "Affectionate"],
     "about": "A silky, semi-longhaired colourpoint with deep blue eyes and one unmistakable feature: four pure white 'gloves' on its paws. Birmans are calm, sweet-natured cats that enjoy company without demanding it.",
     "funFact": "Show Birmans are judged on their gloves, which should be matched on all four paws.",
-    "look": { "fur": "#f1e3c8", "mark": "#4a3326", "pattern": "points", "mittens": "#ffffff", "eyes": "#3f7fe0", "eyeShape": "round", "accent": "#d99a96", "nose": "#4a3326", "longHair": true, "ruff": "#f6ecda", "round": true, "tailThick": 1.6 }
+    "look": { "fur": "#f1e3c8", "mark": "#4a3326", "pattern": "points", "mittens": "#ffffff", "eyes": "#3f7fe0", "eyeShape": "round", "accent": "#d99a96", "nose": "#4a3326", "longHair": true, "ruff": "#f6ecda", "round": true, "tailThick": 1.6 },
+    "colors": [
+      { "name": "Seal point" },
+      { "name": "Blue point", "fur": "#eeeae6", "mark": "#6e7686", "nose": "#6e7686" },
+      { "name": "Chocolate point", "fur": "#f4ebdc", "mark": "#7a5440", "nose": "#8a5a48" },
+      { "name": "Lilac point", "fur": "#f6f2ee", "mark": "#aa9ca4", "nose": "#b89aa4" }
+    ]
   },
   {
     "id": "bombay",
@@ -107,7 +155,11 @@
     "temperament": ["Affectionate", "Curious", "Attention-loving"],
     "about": "Bred to look like a miniature black panther, with a sleek, patent-leather black coat and big copper eyes. Bombays are muscular, people-loving cats that follow their owners around and like to be in the middle of things.",
     "funFact": "The breed was made by crossing sable Burmese with black American Shorthairs.",
-    "look": { "fur": "#3a3438", "eyes": "#e0882a", "eyeShape": "round", "nose": "#1e1a1c", "accent": "#7a5458", "round": true, "earScale": 0.95 }
+    "look": { "fur": "#433c41", "eyes": "#e0882a", "eyeShape": "round", "nose": "#1e1a1c", "accent": "#7a5458", "round": true, "earScale": 0.95 },
+    "colors": [
+      { "name": "Black" }
+    ],
+    "colorNote": "Bombays only come in black."
   },
   {
     "id": "british-shorthair",
@@ -119,7 +171,15 @@
     "temperament": ["Calm", "Loyal", "Easygoing"],
     "about": "A sturdy, round-faced cat with a dense, plush coat, most famous in 'British Blue' grey with copper eyes. They're affectionate without being clingy and happy to watch the world go by.",
     "funFact": "Their coat is so dense it's often compared to a plush teddy bear.",
-    "look": { "fur": "#8b949e", "pattern": "solid", "eyes": "#e88a1c", "eyeShape": "round", "nose": "#6c6870", "accent": "#d9a0a8", "round": true, "stocky": true, "earShape": "round", "earScale": 0.9, "tailThick": 1.45, "shortTail": false }
+    "look": { "fur": "#8b949e", "pattern": "solid", "eyes": "#e88a1c", "eyeShape": "round", "nose": "#6c6870", "accent": "#d9a0a8", "round": true, "stocky": true, "earShape": "round", "earScale": 0.9, "tailThick": 1.45, "shortTail": false },
+    "colors": [
+      { "name": "Blue" },
+      { "name": "Black", "fur": "#453e43", "nose": "#2a2426" },
+      { "name": "Lilac", "fur": "#b8aab0", "nose": "#a8909a" },
+      { "name": "Cream", "fur": "#ecd2ac", "nose": "#e0a090" },
+      { "name": "Silver tabby", "fur": "#c9ccd0", "mark": "#2a2a2e", "pattern": "tabby", "tabbyStyle": "classic", "eyes": "#8fbf3a", "nose": "#b07070" },
+      { "name": "Colourpoint", "fur": "#efe8dc", "mark": "#6e7686", "pattern": "points", "eyes": "#4f9ef0" }
+    ]
   },
   {
     "id": "burmese",
@@ -132,7 +192,13 @@
     "temperament": ["Affectionate", "Playful", "Social"],
     "about": "Compact and surprisingly heavy for its size, with a glossy, satin-like coat in rich sable brown and big round golden eyes. Burmese are extremely people-oriented and stay kitten-like and playful for years.",
     "funFact": "They're often called 'bricks wrapped in silk' because they feel so solid when you pick them up.",
-    "look": { "fur": "#5e3c24", "eyes": "#e8b22a", "eyeShape": "round", "nose": "#3a2418", "accent": "#a87070", "round": true, "stocky": true, "earScale": 0.95 }
+    "look": { "fur": "#5e3c24", "eyes": "#e8b22a", "eyeShape": "round", "nose": "#3a2418", "accent": "#a87070", "round": true, "stocky": true, "earScale": 0.95 },
+    "colors": [
+      { "name": "Sable" },
+      { "name": "Champagne", "fur": "#b8946c", "nose": "#8a6a50" },
+      { "name": "Blue", "fur": "#9a9aa0", "nose": "#7a7880" },
+      { "name": "Platinum", "fur": "#c8bfbc", "nose": "#a8949a" }
+    ]
   },
   {
     "id": "burmilla",
@@ -144,7 +210,13 @@
     "temperament": ["Playful", "Gentle", "Sociable"],
     "about": "Born from an unplanned romance between a Chinchilla Persian and a lilac Burmese. The Burmilla has a sparkling silver coat tipped with colour, and green eyes outlined as if with eyeliner. They're sweet, playful and stay kittenish.",
     "funFact": "The first Burmillas were born in 1981 after the two cats met when a door was left open.",
-    "look": { "fur": "#e4e3e0", "shade": "#57555c", "eyeliner": "#2a2a2e", "tailColor": "#a8a6aa", "eyes": "#5fbf5a", "eyeShape": "round", "nose": "#c0604a", "accent": "#e0a8a8", "earBack": "#8a888e", "tailTip": "#4a484e" }
+    "look": { "fur": "#e4e3e0", "shade": "#57555c", "eyeliner": "#2a2a2e", "tailColor": "#a8a6aa", "eyes": "#5fbf5a", "eyeShape": "round", "nose": "#c0604a", "accent": "#e0a8a8", "earBack": "#8a888e", "tailTip": "#4a484e" },
+    "colors": [
+      { "name": "Black shaded silver" },
+      { "name": "Brown shaded", "fur": "#efe2cc", "shade": "#7a5236", "tailColor": "#c8a07a", "earBack": "#9a6e4a", "eyeliner": "#4a2e1a" },
+      { "name": "Blue shaded", "shade": "#7a8494", "tailColor": "#b4b8c0", "earBack": "#9aa2ae", "eyeliner": "#5a6270" },
+      { "name": "Lilac shaded", "shade": "#a8949e", "tailColor": "#cabcc2", "earBack": "#b8a8b0", "eyeliner": "#8a7880" }
+    ]
   },
   {
     "id": "chartreux",
@@ -156,7 +228,11 @@
     "temperament": ["Quiet", "Gentle", "Loyal"],
     "about": "A robust blue-grey cat from France with a dense, woolly, water-repellent coat and copper to orange eyes. Its narrow muzzle gives it a gentle 'smile'. Chartreux are quiet, observant and devoted, and many hardly ever meow.",
     "funFact": "Legend says Carthusian monks kept them at the Grande Chartreuse monastery, though there's little evidence for it.",
-    "look": { "fur": "#7f8fa3", "eyes": "#f08a1c", "eyeShape": "round", "nose": "#5e6878", "accent": "#c8a0a8", "stocky": true, "earScale": 0.9, "earSet": [0.3, 0.48, 0.2], "tailThick": 1.3 }
+    "look": { "fur": "#7f8fa3", "eyes": "#f08a1c", "eyeShape": "round", "nose": "#5e6878", "accent": "#c8a0a8", "stocky": true, "earScale": 0.9, "earSet": [0.3, 0.48, 0.2], "tailThick": 1.3 },
+    "colors": [
+      { "name": "Blue" }
+    ],
+    "colorNote": "The Chartreux only comes in blue-grey."
   },
   {
     "id": "colorpoint-shorthair",
@@ -168,7 +244,12 @@
     "temperament": ["Vocal", "Affectionate", "Playful"],
     "about": "A Siamese in everything but colour: the same slim body, wedge head and blue eyes, but with points in colours the Siamese doesn't come in, such as red, cream, tortie and lynx. Like the Siamese, they're chatty, clever and devoted.",
     "funFact": "Red points came from crossing Siamese with red shorthairs, then breeding back to Siamese for the body type.",
-    "look": { "fur": "#f7ecdf", "mark": "#d87a3a", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "almond", "accent": "#f0a8a0", "nose": "#e8987c", "earScale": 1.15, "earSet": [0.32, 0.45, 0.6], "wedge": 0.6, "slim": true }
+    "look": { "fur": "#f7ecdf", "mark": "#d87a3a", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "almond", "accent": "#f0a8a0", "nose": "#e8987c", "earScale": 1.15, "earSet": [0.32, 0.45, 0.6], "wedge": 0.6, "slim": true },
+    "colors": [
+      { "name": "Red point" },
+      { "name": "Cream point", "mark": "#e0b078", "nose": "#e0a090" },
+      { "name": "Blue-cream point", "fur": "#f2ede8", "mark": "#9a94a0", "nose": "#a8949a" }
+    ]
   },
   {
     "id": "cornish-rex",
@@ -180,7 +261,13 @@
     "temperament": ["Active", "Playful", "Affectionate"],
     "about": "Its short coat lies in tight, even waves, soft as crushed velvet, because it has only the fine undercoat hairs. With a whippet-like tucked-up body, big high ears and an egg-shaped head, the Cornish Rex is a speedy, acrobatic clown.",
     "funFact": "The breed began with Kallibunker, a curly-coated kitten born on a farm in Cornwall in 1950.",
-    "look": { "fur": "#f6f2ec", "mark": "#2c2628", "pattern": "van", "tailColor": "#2c2628", "earBack": "#2c2628", "curly": true, "eyes": "#d9a43a", "slim": true, "wedge": 0.35, "earScale": 1.4, "earSet": [0.3, 0.5, 0.3], "accent": "#f0a8b0", "tailThick": 0.75, "longTail": true }
+    "look": { "fur": "#f6f2ec", "mark": "#2c2628", "pattern": "van", "tailColor": "#2c2628", "earBack": "#2c2628", "curly": true, "eyes": "#d9a43a", "slim": true, "wedge": 0.35, "earScale": 1.4, "earSet": [0.3, 0.5, 0.3], "accent": "#f0a8b0", "tailThick": 0.75, "longTail": true },
+    "colors": [
+      { "name": "Black & white" },
+      { "name": "Red", "fur": "#e3a05c", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "tailColor": null, "earBack": null, "nose": "#e08870" },
+      { "name": "Blue", "fur": "#8c96a2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "tailColor": null, "earBack": null, "nose": "#6c7480" },
+      { "name": "Calico", "fur": "#fbf8f2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": ["#d9822b", "#2b2421"], "tailColor": null, "earBack": null }
+    ]
   },
   {
     "id": "devon-rex",
@@ -192,7 +279,14 @@
     "temperament": ["Mischievous", "Playful", "Affectionate"],
     "about": "A pixie-faced cat with huge, low-set ears, big eyes and a loose, wavy coat. Devons are famously mischievous and love to perch on shoulders. Their short coat sheds less than most, but they still carry the usual cat allergens.",
     "funFact": "The first Devon Rex, Kirlee, was fathered by a curly-coated stray living near an old tin mine in Buckfastleigh.",
-    "look": { "fur": "#efd3a6", "mark": "#c8874a", "pattern": "tabby", "markAlpha": 0.6, "curly": true, "eyes": "#c9b03a", "eyeShape": "round", "earScale": 1.55, "earSet": [0.4, 0.37, 0.75], "slim": true, "wedge": 0.35, "tailThick": 0.8 }
+    "look": { "fur": "#efd3a6", "mark": "#c8874a", "pattern": "tabby", "markAlpha": 0.6, "curly": true, "eyes": "#c9b03a", "eyeShape": "round", "earScale": 1.55, "earSet": [0.4, 0.37, 0.75], "slim": true, "wedge": 0.35, "tailThick": 0.8 },
+    "colors": [
+      { "name": "Cream tabby" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "eyes": "#e0a030" },
+      { "name": "Blue", "fur": "#9098a4", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null },
+      { "name": "Seal point", "fur": "#efe3cf", "pattern": "points", "mark": "#3e2a20", "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "markAlpha": null, "eyes": "#4f9ef0", "nose": "#4a3228" },
+      { "name": "Tortoiseshell", "fur": "#463c3c", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": ["#d07a36", "#e8a860"], "patchy": 2.2, "eyes": "#e0a030" }
+    ]
   },
   {
     "id": "domestic-shorthair",
@@ -205,7 +299,16 @@
     "temperament": ["Adaptable", "Friendly", "Independent"],
     "about": "Not a formal breed but the everyday mixed-ancestry cat that makes up most of the world's pet cats. They come in every colour and pattern, and their personalities vary as much as their coats. Usually hardy, healthy and easygoing.",
     "funFact": "Orange tabbies are mostly male, because the orange colour gene sits on the X chromosome.",
-    "look": { "fur": "#e0a15e", "mark": "#a85f2a", "pattern": "tabby", "eyes": "#9cbf3a", "muzzle": "#f6e7cf" }
+    "look": { "fur": "#e0a15e", "mark": "#a85f2a", "pattern": "tabby", "eyes": "#9cbf3a", "muzzle": "#f6e7cf" },
+    "colors": [
+      { "name": "Orange tabby" },
+      { "name": "Grey tabby", "fur": "#a8acb2", "mark": "#3e4248", "muzzle": "#ececee", "eyes": "#d9b03a" },
+      { "name": "Brown tabby", "fur": "#9c7a52", "mark": "#3e2c1c", "muzzle": "#e9dcc4", "eyes": "#c9b03a" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "eyes": "#e0b02a", "nose": "#2a2426" },
+      { "name": "Tuxedo", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": "#f6f4f0", "whiteCheeks": true, "mittens": "#f6f4f0", "patches": null, "eyes": "#e0b02a" },
+      { "name": "Calico", "fur": "#fbf8f2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": ["#d9822b", "#2b2421"] },
+      { "name": "Tortoiseshell", "fur": "#463c3c", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": ["#d07a36", "#e8a860"], "patchy": 2.2, "eyes": "#e0a030" }
+    ]
   },
   {
     "id": "egyptian-mau",
@@ -217,7 +320,12 @@
     "temperament": ["Loyal", "Active", "Sensitive"],
     "about": "One of the few naturally spotted domestic breeds, with random dark spots on a silver, bronze or smoke coat, a scarab-like 'M' on the forehead and big gooseberry-green eyes. Maus are devoted to their family and can be wary of strangers.",
     "funFact": "They're among the fastest domestic cats, said to reach about 48 km/h (30 mph).",
-    "look": { "fur": "#d2d2ce", "mark": "#2e2c2a", "pattern": "spots", "faceSpots": 8, "faceStripes": true, "eyeliner": "#2e2c2a", "cheekStreak": "#2e2c2a", "legRings": true, "ringTail": true, "tailTip": "#2e2c2a", "eyes": "#8fcf3a", "eyeShape": "almond", "nose": "#c07070", "earScale": 1.1 }
+    "look": { "fur": "#d2d2ce", "mark": "#2e2c2a", "pattern": "spots", "faceSpots": 8, "faceStripes": true, "eyeliner": "#2e2c2a", "cheekStreak": "#2e2c2a", "legRings": true, "ringTail": true, "tailTip": "#2e2c2a", "eyes": "#8fcf3a", "eyeShape": "almond", "nose": "#c07070", "earScale": 1.1 },
+    "colors": [
+      { "name": "Silver" },
+      { "name": "Bronze", "fur": "#c99e68", "mark": "#3a2414", "cheekStreak": "#3a2414", "eyeliner": "#3a2414", "tailTip": "#3a2414", "nose": "#b06048" },
+      { "name": "Smoke", "fur": "#6e6e72", "mark": "#1e1e20", "cheekStreak": "#1e1e20", "eyeliner": "#1e1e20", "tailTip": "#1e1e20" }
+    ]
   },
   {
     "id": "european-burmese",
@@ -230,7 +338,14 @@
     "temperament": ["Affectionate", "Playful", "Social"],
     "about": "A cousin of the Burmese with a slightly longer, more oriental head and a wider range of colours, including red, cream and tortie. They're devoted, chatty companions that want to be part of every activity.",
     "funFact": "The Burmese and European Burmese share ancestors, but decades of separate breeding gave them different head shapes.",
-    "look": { "fur": "#eaa866", "earBack": "#d48850", "tailColor": "#dc9254", "eyes": "#e8b22a", "nose": "#c07060", "accent": "#e8a0a0", "wedge": 0.2 }
+    "look": { "fur": "#eaa866", "earBack": "#d48850", "tailColor": "#dc9254", "eyes": "#e8b22a", "nose": "#c07060", "accent": "#e8a0a0", "wedge": 0.2 },
+    "colors": [
+      { "name": "Red" },
+      { "name": "Cream", "fur": "#f0d8b4", "earBack": "#e4c090", "tailColor": "#e6c49a", "nose": "#e0a090" },
+      { "name": "Blue", "fur": "#9a98a0", "earBack": "#86848c", "tailColor": "#8e8c94", "nose": "#7a7880" },
+      { "name": "Brown", "fur": "#5e3c24", "earBack": "#4a2e1c", "tailColor": "#523420", "nose": "#3a2418" },
+      { "name": "Brown tortie", "fur": "#5e3c24", "earBack": null, "tailColor": null, "patches": ["#c8703a", "#e0a060"], "patchy": 2.2, "nose": "#3a2418" }
+    ]
   },
   {
     "id": "exotic",
@@ -242,7 +357,14 @@
     "temperament": ["Calm", "Sweet", "Playful"],
     "about": "A Persian in a short, plush coat: the same round face, short nose and big round eyes, without the daily grooming. Exotics are calm and sweet like Persians, but a little more playful.",
     "funFact": "It's sometimes called 'the lazy man's Persian' because its coat is so easy to look after.",
-    "look": { "fur": "#eaa75c", "mark": "#b5652c", "pattern": "tabby", "tabbyStyle": "classic", "eyes": "#e07a1a", "eyeShape": "round", "nose": "#e88a7a", "muzzle": "#f7dcc0", "puffy": true, "stocky": true, "flatFace": true, "round": true, "earShape": "round", "earScale": 0.6, "earSet": [0.41, 0.37, 0.85], "tailThick": 1.8 }
+    "look": { "fur": "#eaa75c", "mark": "#b5652c", "pattern": "tabby", "tabbyStyle": "classic", "eyes": "#e07a1a", "eyeShape": "round", "nose": "#e88a7a", "muzzle": "#f7dcc0", "puffy": true, "stocky": true, "flatFace": true, "round": true, "earShape": "round", "earScale": 0.6, "earSet": [0.41, 0.37, 0.85], "tailThick": 1.8 },
+    "colors": [
+      { "name": "Red tabby" },
+      { "name": "White", "fur": "#f5f2ec", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "eyes": "#4f9ef0", "nose": "#f08a9c" },
+      { "name": "Blue", "fur": "#8c96a2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "nose": "#6c7480" },
+      { "name": "Chinchilla silver", "fur": "#f0efec", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "shade": "#9a9aa0", "eyes": "#5fbf5a", "eyeliner": "#3a3a3e", "nose": "#e08a90" },
+      { "name": "Brown tabby", "fur": "#a7835a", "mark": "#3a2818", "muzzle": "#ecdcc4" }
+    ]
   },
   {
     "id": "havana-brown",
@@ -254,7 +376,11 @@
     "temperament": ["Affectionate", "Playful", "Gentle"],
     "about": "A rich, warm chocolate-brown cat with vivid green eyes and a muzzle that's narrower than its head, a bit like a corn cob. Havanas reach out with a paw to get your attention and love to be involved.",
     "funFact": "Even its whiskers are brown, to match the coat.",
-    "look": { "fur": "#6e3f25", "eyes": "#5ccf4a", "nose": "#8a5040", "accent": "#c08a80", "earScale": 1.2, "earSet": [0.31, 0.46, 0.15], "wedge": 0.15 }
+    "look": { "fur": "#6e3f25", "eyes": "#5ccf4a", "nose": "#8a5040", "accent": "#c08a80", "earScale": 1.2, "earSet": [0.31, 0.46, 0.15], "wedge": 0.15 },
+    "colors": [
+      { "name": "Chocolate" }
+    ],
+    "colorNote": "Havana Browns are always chocolate brown."
   },
   {
     "id": "japanese-bobtail",
@@ -266,7 +392,13 @@
     "temperament": ["Active", "Talkative", "Friendly"],
     "about": "A slender, long-legged cat with a short pom-pom tail that's unique to each cat. The classic colour is mi-ke (three-fur): white with red and black patches. Bobtails are lively, chatty and love games.",
     "funFact": "The beckoning maneki-neko 'lucky cat' figure is modelled on the Japanese Bobtail.",
-    "look": { "fur": "#fbf8f2", "patches": ["#d9822b", "#2b2421"], "bobTail": true, "tailColor": "#d9822b", "eyes": "#d9a43a", "slim": true, "earScale": 1.15, "accent": "#f0a8b0" }
+    "look": { "fur": "#fbf8f2", "patches": ["#d9822b", "#2b2421"], "bobTail": true, "tailColor": "#d9822b", "eyes": "#d9a43a", "slim": true, "earScale": 1.15, "accent": "#f0a8b0" },
+    "colors": [
+      { "name": "Mi-ke (calico)" },
+      { "name": "Red & white", "patches": ["#d9822b"], "tailColor": "#d9822b" },
+      { "name": "Black & white", "patches": ["#2b2421"], "tailColor": "#2b2421" },
+      { "name": "Odd-eyed white", "patches": null, "tailColor": null, "eyes": "#4f9ef0", "eyes2": "#d9a43a" }
+    ]
   },
   {
     "id": "khao-manee",
@@ -278,7 +410,13 @@
     "temperament": ["Playful", "Outgoing", "Affectionate"],
     "about": "An old Thai breed of pure white cats whose name means 'white gem'. They're prized for their eyes, which can be blue, gold or one of each ('odd-eyed'). Khao Manee are lively, talkative and very social.",
     "funFact": "They appear in the Tamra Maew, a book of cat poems from old Siam.",
-    "look": { "fur": "#fbfbf8", "eyes": "#4f9ef0", "eyes2": "#e0b52a", "eyeShape": "round", "accent": "#f0b0b8", "nose": "#f0a0a8", "earScale": 1.1 }
+    "look": { "fur": "#fbfbf8", "eyes": "#4f9ef0", "eyes2": "#e0b52a", "eyeShape": "round", "accent": "#f0b0b8", "nose": "#f0a0a8", "earScale": 1.1 },
+    "colors": [
+      { "name": "Odd-eyed" },
+      { "name": "Blue-eyed", "eyes2": null },
+      { "name": "Gold-eyed", "eyes": "#e0b52a", "eyes2": null }
+    ],
+    "colorNote": "Always pure white: it's the eyes that vary."
   },
   {
     "id": "korat",
@@ -290,7 +428,11 @@
     "temperament": ["Gentle", "Loyal", "Playful"],
     "about": "A silver-tipped blue cat from Thailand with a heart-shaped face and huge, luminous green eyes. In Thailand Korats are good-luck cats, traditionally given in pairs to newlyweds.",
     "funFact": "Korat kittens often have amber eyes that can take two to four years to turn fully green.",
-    "look": { "fur": "#8794a2", "pattern": "roan", "roan": "#c6ced6", "roanAlpha": 0.5, "eyes": "#5ccf4a", "eyeShape": "round", "nose": "#5e6470", "accent": "#c8a8b0", "earScale": 1.15, "earSet": [0.32, 0.47, 0.3] }
+    "look": { "fur": "#8794a2", "pattern": "roan", "roan": "#c6ced6", "roanAlpha": 0.5, "eyes": "#5ccf4a", "eyeShape": "round", "nose": "#5e6470", "accent": "#c8a8b0", "earScale": 1.15, "earSet": [0.32, 0.47, 0.3] },
+    "colors": [
+      { "name": "Silver-tipped blue" }
+    ],
+    "colorNote": "Korats only come in silver-tipped blue."
   },
   {
     "id": "laperm",
@@ -302,7 +444,14 @@
     "temperament": ["Affectionate", "Gentle", "Curious"],
     "about": "Its coat is a mass of loose curls and ringlets that can look shaggy, as if it just came in from the rain. LaPerms are gentle, people-loving cats that like to sit on laps and pat your face.",
     "funFact": "The first LaPerm, a kitten named Curly, was born bald on a cherry farm in Oregon and then grew a curly coat.",
-    "look": { "fur": "#b07a4e", "mark": "#6a3e20", "pattern": "tabby", "markAlpha": 0.7, "muzzle": "#ecd6b8", "curly": true, "longHair": true, "ruff": "#c99a6e", "tufts": true, "tuftLen": 0.07, "tuftColor": "#b07a4e", "earScale": 1.1, "eyes": "#c9b03a", "plume": true }
+    "look": { "fur": "#b07a4e", "mark": "#6a3e20", "pattern": "tabby", "markAlpha": 0.7, "muzzle": "#ecd6b8", "curly": true, "longHair": true, "ruff": "#c99a6e", "tufts": true, "tuftLen": 0.07, "tuftColor": "#b07a4e", "earScale": 1.1, "eyes": "#c9b03a", "plume": true },
+    "colors": [
+      { "name": "Chocolate tabby" },
+      { "name": "Red tabby", "fur": "#e0a060", "mark": "#b05a24", "ruff": "#e8b27a", "tuftColor": "#e0a060" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "ruff": "#3a3436", "tuftColor": "#453e43", "eyes": "#e0a030" },
+      { "name": "Seal point", "fur": "#efe3cf", "pattern": "points", "mark": "#3e2a20", "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "markAlpha": null, "ruff": "#f4ead6", "tuftColor": "#efe3cf", "eyes": "#4f9ef0", "nose": "#4a3228" },
+      { "name": "Calico", "fur": "#fbf8f2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": ["#d9822b", "#2b2421"], "ruff": "#fbf8f2", "tuftColor": "#fbf8f2" }
+    ]
   },
   {
     "id": "lykoi",
@@ -314,7 +463,11 @@
     "temperament": ["Energetic", "Curious", "Friendly"],
     "about": "The 'werewolf cat'. A natural mutation leaves it partly hairless, with a bare mask round the eyes and nose and a coat of black hairs mixed with white, called roan. Lykoi are lively, curious and dog-like.",
     "funFact": "They can lose most of their coat and grow it back, so a Lykoi's look changes through the year.",
-    "look": { "fur": "#4a4a4e", "pattern": "roan", "roan": "#d8d4d0", "mask": "#a8948c", "eyes": "#e8c23a", "nose": "#6a5450", "accent": "#c09a9a", "earScale": 1.25, "slim": true, "wedge": 0.25 }
+    "look": { "fur": "#4a4a4e", "pattern": "roan", "roan": "#d8d4d0", "mask": "#a8948c", "eyes": "#e8c23a", "nose": "#6a5450", "accent": "#c09a9a", "earScale": 1.25, "slim": true, "wedge": 0.25 },
+    "colors": [
+      { "name": "Black roan" }
+    ],
+    "colorNote": "Lykoi are shown in black roan."
   },
   {
     "id": "maine-coon",
@@ -326,7 +479,15 @@
     "temperament": ["Gentle", "Playful", "Sociable"],
     "about": "The 'gentle giant' of house cats. They have a shaggy, water-resistant coat, tufted ears, snowshoe paws and a huge bushy tail, all built for harsh New England winters. They're friendly and dog-like, and often chirp instead of meowing.",
     "funFact": "The Maine Coon is the official state cat of Maine.",
-    "look": { "fur": "#8d6c4c", "mark": "#3a271a", "pattern": "tabby", "eyes": "#d4a62a", "muzzle": "#e9dcc6", "longHair": true, "ruff": "#a8896a", "cheekFluff": true, "tufts": true, "tuftLen": 0.12, "tuftColor": "#6e5238", "earScale": 1.15, "longTail": true, "tailThick": 1.7, "size": 1.12 }
+    "look": { "fur": "#8d6c4c", "mark": "#3a271a", "pattern": "tabby", "eyes": "#d4a62a", "muzzle": "#e9dcc6", "longHair": true, "ruff": "#a8896a", "cheekFluff": true, "tufts": true, "tuftLen": 0.12, "tuftColor": "#6e5238", "earScale": 1.15, "longTail": true, "tailThick": 1.7, "size": 1.12 },
+    "colors": [
+      { "name": "Brown tabby" },
+      { "name": "Red tabby", "fur": "#d98a4a", "mark": "#9a4a1e", "ruff": "#e8b07a", "muzzle": "#f6e4c8", "tuftColor": "#b06a34" },
+      { "name": "Silver tabby", "fur": "#c4c6ca", "mark": "#2e2e32", "ruff": "#dedfe2", "muzzle": "#f0f0f0", "tuftColor": "#8a8c90", "eyes": "#8fbf3a" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "ruff": "#3a3436", "tuftColor": "#453e43" },
+      { "name": "Black & white", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": "#f6f4f0", "whiteCheeks": true, "mittens": "#f6f4f0", "patches": null, "ruff": "#f6f4f0", "tuftColor": "#453e43" },
+      { "name": "Cream tabby", "fur": "#f0d6b0", "mark": "#d0a070", "ruff": "#f6e4c8", "muzzle": "#fbf1e0", "tuftColor": "#d0a070" }
+    ]
   },
   {
     "id": "manx",
@@ -338,7 +499,14 @@
     "temperament": ["Playful", "Loyal", "Easygoing"],
     "about": "The tailless cat from the Isle of Man. A natural mutation gives many Manx no tail at all ('rumpies'), while others have a stub. Their round, rabbit-like build and long back legs make them powerful jumpers.",
     "funFact": "Manx cats have appeared on Isle of Man coins and stamps.",
-    "look": { "fur": "#2e2626", "patches": ["#d07a36", "#e8a860"], "noTail": true, "eyes": "#e0a030", "eyeShape": "round", "nose": "#3a2a2a", "accent": "#b88080", "round": true, "stocky": true }
+    "look": { "fur": "#463c3c", "patches": ["#d07a36", "#e8a860"], "patchy": 2.2, "noTail": true, "eyes": "#e0a030", "eyeShape": "round", "nose": "#3a2a2a", "accent": "#b88080", "round": true, "stocky": true },
+    "colors": [
+      { "name": "Tortoiseshell" },
+      { "name": "Orange tabby", "fur": "#e3a05c", "mark": "#b0602a", "pattern": "tabby", "patches": null, "nose": "#e08870" },
+      { "name": "Brown tabby", "fur": "#9c7a52", "mark": "#3e2c1c", "pattern": "tabby", "patches": null, "nose": "#b07060" },
+      { "name": "Black", "patches": null },
+      { "name": "Black & white", "patches": null, "muzzle": "#f6f4f0", "whiteCheeks": true, "mittens": "#f6f4f0" }
+    ]
   },
   {
     "id": "norwegian-forest-cat",
@@ -350,7 +518,14 @@
     "temperament": ["Gentle", "Independent", "Friendly"],
     "about": "A big, sturdy longhair built for Scandinavian winters, with a water-resistant double coat, a full ruff, tufted ears and a long bushy tail. 'Wegies' are gentle and confident, and such good climbers they can come down trees head first.",
     "funFact": "In Norse legend the goddess Freya's chariot is pulled by two large cats.",
-    "look": { "fur": "#9aa2ac", "mark": "#4a525c", "pattern": "tabby", "muzzle": "#f6f6f4", "whiteCheeks": true, "mittens": "#f6f6f4", "ruff": "#f4f4f2", "longHair": true, "cheekFluff": true, "tufts": true, "tuftLen": 0.09, "tuftColor": "#7a828c", "earScale": 1.15, "wedge": 0.3, "longTail": true, "tailThick": 1.6, "plume": true, "eyes": "#6fbf4a", "size": 1.1 }
+    "look": { "fur": "#9aa2ac", "mark": "#4a525c", "pattern": "tabby", "muzzle": "#f6f6f4", "whiteCheeks": true, "mittens": "#f6f6f4", "ruff": "#f4f4f2", "longHair": true, "cheekFluff": true, "tufts": true, "tuftLen": 0.09, "tuftColor": "#7a828c", "earScale": 1.15, "wedge": 0.3, "longTail": true, "tailThick": 1.6, "plume": true, "eyes": "#6fbf4a", "size": 1.1 },
+    "colors": [
+      { "name": "Blue tabby & white" },
+      { "name": "Brown tabby & white", "fur": "#9a7a56", "mark": "#3e2c1c", "tuftColor": "#7a5e40" },
+      { "name": "Red tabby", "fur": "#d98a4a", "mark": "#9a4a1e", "muzzle": "#f6e4c8", "ruff": "#f6e4c8", "whiteCheeks": null, "mittens": null, "tuftColor": "#b06a34" },
+      { "name": "Black & white", "fur": "#453e43", "pattern": null, "tuftColor": "#453e43" },
+      { "name": "White", "fur": "#fbfaf6", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "ruff": "#ffffff", "tuftColor": "#fbfaf6", "eyes": "#4f9ef0" }
+    ]
   },
   {
     "id": "ocicat",
@@ -362,7 +537,14 @@
     "temperament": ["Social", "Active", "Confident"],
     "about": "Looks like a small wild cat but has no wild ancestry at all: it came from crossing Siamese, Abyssinian and American Shorthair cats. Big thumbprint spots sit on a short, satiny coat, and its personality is outgoing and very trainable.",
     "funFact": "The first Ocicat, Tonga, was an accident; the breeder's daughter suggested naming the new type after the ocelot.",
-    "look": { "fur": "#e2b46a", "mark": "#5a3a1e", "pattern": "spots", "faceSpots": 10, "faceStripes": true, "legRings": true, "ringTail": true, "tailTip": "#5a3a1e", "muzzle": "#f3e2c2", "eyes": "#c9b03a", "earScale": 1.1 }
+    "look": { "fur": "#e2b46a", "mark": "#5a3a1e", "pattern": "spots", "faceSpots": 10, "faceStripes": true, "legRings": true, "ringTail": true, "tailTip": "#5a3a1e", "muzzle": "#f3e2c2", "eyes": "#c9b03a", "earScale": 1.1 },
+    "colors": [
+      { "name": "Tawny" },
+      { "name": "Chocolate", "fur": "#d8b48a", "mark": "#6a4028", "tailTip": "#6a4028" },
+      { "name": "Cinnamon", "fur": "#e8c490", "mark": "#9a5a30", "tailTip": "#9a5a30" },
+      { "name": "Blue", "fur": "#cdc8c2", "mark": "#66707e", "tailTip": "#66707e", "muzzle": "#ecebe8" },
+      { "name": "Silver", "fur": "#d8d8d6", "mark": "#2a2a2c", "tailTip": "#2a2a2c", "muzzle": "#f0f0ee" }
+    ]
   },
   {
     "id": "oriental",
@@ -374,7 +556,15 @@
     "temperament": ["Vocal", "Social", "Curious"],
     "about": "The Siamese body and personality in hundreds of colours and patterns, without the points. Orientals are slender, with a long wedge head, very large ears and almond eyes, usually green. They're talkative, curious and need lots of company.",
     "funFact": "There is a longhaired Oriental too, and CFA shows it as part of the same breed.",
-    "look": { "fur": "#bfb0ba", "eyes": "#5ccf4a", "eyeShape": "almond", "nose": "#a8889a", "accent": "#e0b0c0", "earScale": 1.45, "earSet": [0.33, 0.43, 0.62], "wedge": 0.75, "slim": true, "tailThick": 0.75, "longTail": true }
+    "look": { "fur": "#bfb0ba", "eyes": "#5ccf4a", "eyeShape": "almond", "nose": "#a8889a", "accent": "#e0b0c0", "earScale": 1.45, "earSet": [0.33, 0.43, 0.62], "wedge": 0.75, "slim": true, "tailThick": 0.75, "longTail": true },
+    "colors": [
+      { "name": "Lavender" },
+      { "name": "Ebony", "fur": "#453e43", "nose": "#2a2426" },
+      { "name": "Chestnut", "fur": "#7a4428", "nose": "#8a5040" },
+      { "name": "Red", "fur": "#e09858", "nose": "#e08870" },
+      { "name": "White", "fur": "#fbfaf6", "eyes": "#4f9ef0", "nose": "#f0a0a8" },
+      { "name": "Ebony spotted tabby", "fur": "#c8c0b0", "mark": "#2a2420", "pattern": "spots", "faceSpots": 10, "faceStripes": true, "legRings": true, "ringTail": true }
+    ]
   },
   {
     "id": "persian",
@@ -386,7 +576,18 @@
     "temperament": ["Calm", "Affectionate", "Quiet"],
     "about": "Known for a long, luxurious coat, a round face and a short muzzle. Persians are relaxed lap cats that prefer a calm home to climbing the curtains. Their coat needs daily brushing to stay tangle-free.",
     "funFact": "Persians are one of the oldest known breeds and were brought to Europe in the 1600s.",
-    "look": { "fur": "#f5f2ec", "pattern": "solid", "eyes": "#e0802a", "eyeShape": "round", "accent": "#f0b0b8", "nose": "#f08a9c", "longHair": true, "puffy": true, "stocky": true, "flatFace": true, "round": true, "earShape": "round", "earScale": 0.58, "earSet": [0.41, 0.37, 0.85], "tailThick": 2.3 }
+    "look": { "fur": "#f5f2ec", "pattern": "solid", "eyes": "#e0802a", "eyeShape": "round", "accent": "#f0b0b8", "nose": "#f08a9c", "longHair": true, "puffy": true, "stocky": true, "flatFace": true, "round": true, "earShape": "round", "earScale": 0.58, "earSet": [0.41, 0.37, 0.85], "tailThick": 2.3 },
+    "colors": [
+      { "name": "White" },
+      { "name": "Black", "fur": "#453e43", "nose": "#2a2426", "accent": "#7a5458" },
+      { "name": "Blue", "fur": "#8c96a2", "nose": "#6c7480" },
+      { "name": "Red", "fur": "#e3a05c", "nose": "#e08870" },
+      { "name": "Cream", "fur": "#f0d6b0", "nose": "#e0a090" },
+      { "name": "Chinchilla silver", "fur": "#f2f1ee", "shade": "#a0a0a6", "eyes": "#5fbf5a", "eyeliner": "#2e2e32", "nose": "#e08a90" },
+      { "name": "Brown tabby", "fur": "#a7835a", "mark": "#3a2818", "pattern": "tabby", "tabbyStyle": "classic", "nose": "#b07060" },
+      { "name": "Calico", "fur": "#fbf8f2", "patches": ["#d9822b", "#2b2421"] },
+      { "name": "Himalayan (seal point)", "fur": "#efe3cf", "mark": "#3e2a20", "pattern": "points", "eyes": "#4f9ef0", "nose": "#4a3228" }
+    ]
   },
   {
     "id": "ragamuffin",
@@ -398,7 +599,14 @@
     "temperament": ["Docile", "Affectionate", "Gentle"],
     "about": "A large, heavy, semi-longhaired cat with a rabbit-soft coat, big walnut-shaped eyes and a sweet expression. Ragamuffins come from Ragdoll lines but in many more colours. They're famously cuddly and go limp in your arms.",
     "funFact": "They're slow to grow up and may not reach full size until about four years old.",
-    "look": { "fur": "#a8835a", "mark": "#4a321e", "pattern": "tabby", "tabbyStyle": "classic", "muzzle": "#fbf8f2", "whiteCheeks": true, "mittens": "#fbf8f2", "longHair": true, "ruff": "#fbf8f2", "eyes": "#6fbf4a", "eyeShape": "round", "round": true, "stocky": true, "tailThick": 1.8, "size": 1.1 }
+    "look": { "fur": "#a8835a", "mark": "#4a321e", "pattern": "tabby", "tabbyStyle": "classic", "muzzle": "#fbf8f2", "whiteCheeks": true, "mittens": "#fbf8f2", "longHair": true, "ruff": "#fbf8f2", "eyes": "#6fbf4a", "eyeShape": "round", "round": true, "stocky": true, "tailThick": 1.8, "size": 1.1 },
+    "colors": [
+      { "name": "Brown tabby & white" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "ruff": "#3a3436", "eyes": "#e0a030" },
+      { "name": "Blue & white", "fur": "#9098a4", "pattern": null, "mark": null },
+      { "name": "Cream & white", "fur": "#f0d6b0", "mark": "#d0a070", "markAlpha": 0.5, "tabbyStyle": null },
+      { "name": "Seal mitted", "fur": "#efe3cf", "pattern": "points", "mark": "#3e2a20", "muzzle": null, "whiteCheeks": null, "mittens": "#fbf8f2", "patches": null, "blaze": "#fbf8f2", "ruff": "#faf6ee", "eyes": "#4f9ef0", "nose": "#4a3228" }
+    ]
   },
   {
     "id": "ragdoll",
@@ -410,7 +618,14 @@
     "temperament": ["Docile", "Gentle", "Affectionate"],
     "about": "A large, semi-longhaired colourpoint cat with striking blue eyes. Ragdolls are famously relaxed and often follow their people from room to room. They're a great fit for calm, indoor family life.",
     "funFact": "The name comes from their habit of going limp like a rag doll when picked up.",
-    "look": { "fur": "#f2ece2", "mark": "#6e5546", "pattern": "points", "blaze": "#fbf8f2", "mittens": "#fbf8f2", "eyes": "#4f8fe8", "eyeShape": "round", "longHair": true, "ruff": "#faf6ee", "tailThick": 1.7 }
+    "look": { "fur": "#f2ece2", "mark": "#6e5546", "pattern": "points", "blaze": "#fbf8f2", "mittens": "#fbf8f2", "eyes": "#4f8fe8", "eyeShape": "round", "longHair": true, "ruff": "#faf6ee", "tailThick": 1.7 },
+    "colors": [
+      { "name": "Seal bicolour" },
+      { "name": "Seal mitted", "blaze": null },
+      { "name": "Blue colourpoint", "fur": "#eeeae6", "mark": "#6e7686", "blaze": null, "mittens": null, "nose": "#6e7686" },
+      { "name": "Chocolate bicolour", "fur": "#f4ebdc", "mark": "#7a5440" },
+      { "name": "Lilac colourpoint", "fur": "#f6f2ee", "mark": "#aa9ca4", "blaze": null, "mittens": null, "nose": "#b89aa4" }
+    ]
   },
   {
     "id": "russian-blue",
@@ -422,7 +637,11 @@
     "temperament": ["Gentle", "Reserved", "Loyal"],
     "about": "A graceful cat with a shimmering, silver-tipped blue-grey double coat and vivid green eyes. Russian Blues can be shy with strangers but are deeply devoted to their family, and they like a predictable routine.",
     "funFact": "Their eyes are often yellow in kittenhood and turn vivid green as they grow up.",
-    "look": { "fur": "#7c8996", "pattern": "solid", "eyes": "#3fcf5a", "accent": "#c8a8b0", "nose": "#5e6470", "slim": true, "earScale": 1.05, "earSet": [0.32, 0.48, 0.36], "wedge": 0.25 }
+    "look": { "fur": "#7c8996", "pattern": "solid", "eyes": "#3fcf5a", "accent": "#c8a8b0", "nose": "#5e6470", "slim": true, "earScale": 1.05, "earSet": [0.32, 0.48, 0.36], "wedge": 0.25 },
+    "colors": [
+      { "name": "Blue" }
+    ],
+    "colorNote": "Russian Blues only come in blue."
   },
   {
     "id": "scottish-fold",
@@ -434,7 +653,15 @@
     "temperament": ["Sweet", "Calm", "Adaptable"],
     "about": "Named for ears that fold forward and down, which give its round head an owl-like look. Every Fold descends from Susie, a white barn cat found in Scotland in 1961. The fold gene also affects cartilage, so two Folds are never bred together.",
     "funFact": "Folds often sit up like otters, or flat with their legs out in what owners call the 'Buddha sit'.",
-    "look": { "fur": "#f0d8b4", "mark": "#cf9a5e", "pattern": "tabby", "markAlpha": 0.7, "muzzle": "#fbf6ee", "earFold": true, "earScale": 0.8, "earSet": [0.31, 0.43, 0.3], "round": true, "stocky": true, "eyes": "#e0a030", "eyeShape": "round", "tailThick": 1.4 }
+    "look": { "fur": "#f0d8b4", "mark": "#cf9a5e", "pattern": "tabby", "markAlpha": 0.7, "muzzle": "#fbf6ee", "earFold": true, "earScale": 0.8, "earSet": [0.31, 0.43, 0.3], "round": true, "stocky": true, "eyes": "#e0a030", "eyeShape": "round", "tailThick": 1.4 },
+    "colors": [
+      { "name": "Cream tabby & white" },
+      { "name": "White", "fur": "#fbfaf6", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "eyes": "#4f9ef0", "nose": "#f0a0a8" },
+      { "name": "Blue", "fur": "#8c96a2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "nose": "#6c7480" },
+      { "name": "Silver tabby", "fur": "#c9ccd0", "mark": "#2a2a2e", "markAlpha": null, "tabbyStyle": "classic", "muzzle": null, "eyes": "#8fbf3a" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "nose": "#2a2426" },
+      { "name": "Calico", "fur": "#fbf8f2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": ["#d9822b", "#2b2421"] }
+    ]
   },
   {
     "id": "selkirk-rex",
@@ -446,7 +673,14 @@
     "temperament": ["Patient", "Affectionate", "Playful"],
     "about": "A sturdy, round cat with a soft, loosely curled coat, sometimes called the 'cat in sheep's clothing'. Unlike the other rex breeds its curls come from a dominant gene, and it keeps a full, plush coat. Selkirks are relaxed, tolerant and playful.",
     "funFact": "The breed began with Miss DePesto, a curly kitten from a Montana animal shelter.",
-    "look": { "fur": "#9ba3ad", "muzzle": "#f7f7f5", "whiteCheeks": true, "mittens": "#f7f7f5", "curly": true, "longHair": true, "ruff": "#eceeef", "round": true, "stocky": true, "eyes": "#e0a030", "eyeShape": "round", "nose": "#7a8290", "tailThick": 1.6 }
+    "look": { "fur": "#9ba3ad", "muzzle": "#f7f7f5", "whiteCheeks": true, "mittens": "#f7f7f5", "curly": true, "longHair": true, "ruff": "#eceeef", "round": true, "stocky": true, "eyes": "#e0a030", "eyeShape": "round", "nose": "#7a8290", "tailThick": 1.6 },
+    "colors": [
+      { "name": "Blue & white" },
+      { "name": "Black", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "ruff": "#3a3436" },
+      { "name": "Cream", "fur": "#f0d6b0", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "ruff": "#f6e4c8" },
+      { "name": "Silver tabby", "fur": "#c4c6ca", "pattern": "tabby", "mark": "#2e2e32", "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": null, "ruff": "#dedfe2", "eyes": "#8fbf3a" },
+      { "name": "Calico", "fur": "#fbf8f2", "pattern": null, "mark": null, "muzzle": null, "whiteCheeks": null, "mittens": null, "patches": ["#d9822b", "#2b2421"], "ruff": "#fbf8f2" }
+    ]
   },
   {
     "id": "siamese",
@@ -458,7 +692,13 @@
     "temperament": ["Vocal", "Social", "Clever"],
     "about": "Slender and elegant, with a pale coat, dark 'points' on the face, ears, paws and tail, and bright blue almond eyes. Siamese are famously talkative and bond strongly with their people. They don't like being left alone for long.",
     "funFact": "Their points come from a temperature-sensitive gene: pigment only develops on the cooler parts of the body.",
-    "look": { "fur": "#efe3cf", "mark": "#3e2a20", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "almond", "accent": "#d98c8c", "nose": "#4a3228", "earScale": 1.15, "earSet": [0.32, 0.45, 0.6], "wedge": 0.6, "slim": true }
+    "look": { "fur": "#efe3cf", "mark": "#3e2a20", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "almond", "accent": "#d98c8c", "nose": "#4a3228", "earScale": 1.15, "earSet": [0.32, 0.45, 0.6], "wedge": 0.6, "slim": true },
+    "colors": [
+      { "name": "Seal point" },
+      { "name": "Chocolate point", "fur": "#f6ecdf", "mark": "#7a5440", "nose": "#8a5a48" },
+      { "name": "Blue point", "fur": "#eeeae6", "mark": "#6e7686", "nose": "#6e7686" },
+      { "name": "Lilac point", "fur": "#f6f2ee", "mark": "#aa9ca4", "nose": "#b89aa4" }
+    ]
   },
   {
     "id": "siberian",
@@ -470,7 +710,14 @@
     "temperament": ["Affectionate", "Playful", "Fearless"],
     "about": "Russia's national cat: a powerful, round-faced forest cat with a thick triple-layered coat that kept it warm through Siberian winters. Siberians are agile jumpers and affectionate, and many love playing with water.",
     "funFact": "Some people with cat allergies say they react less to Siberians, though no cat is truly allergy-free.",
-    "look": { "fur": "#e3b26a", "mark": "#8a5a2a", "pattern": "tabby", "muzzle": "#fbf1dc", "longHair": true, "ruff": "#f4dcae", "cheekFluff": true, "round": true, "stocky": true, "eyes": "#6fbf4a", "tufts": true, "tuftLen": 0.06, "tuftColor": "#c49455", "tailThick": 1.8, "size": 1.08 }
+    "look": { "fur": "#e3b26a", "mark": "#8a5a2a", "pattern": "tabby", "muzzle": "#fbf1dc", "longHair": true, "ruff": "#f4dcae", "cheekFluff": true, "round": true, "stocky": true, "eyes": "#6fbf4a", "tufts": true, "tuftLen": 0.06, "tuftColor": "#c49455", "tailThick": 1.8, "size": 1.08 },
+    "colors": [
+      { "name": "Golden tabby" },
+      { "name": "Brown tabby", "fur": "#9c7a52", "mark": "#3e2c1c", "ruff": "#c4a47c", "muzzle": "#ece0c8", "tuftColor": "#7a5e40" },
+      { "name": "Silver tabby", "fur": "#c4c6ca", "mark": "#2e2e32", "ruff": "#e0e1e4", "muzzle": "#f0f0f0", "tuftColor": "#8a8c90" },
+      { "name": "Red tabby", "fur": "#d98a4a", "mark": "#9a4a1e", "ruff": "#e8b07a", "muzzle": "#f6e4c8", "tuftColor": "#b06a34" },
+      { "name": "Neva Masquerade (colourpoint)", "fur": "#efe6d8", "mark": "#3e2a20", "pattern": "points", "muzzle": null, "ruff": "#f6ecda", "tuftColor": "#3e2a20", "eyes": "#4f9ef0", "nose": "#4a3228" }
+    ]
   },
   {
     "id": "singapura",
@@ -482,7 +729,11 @@
     "temperament": ["Curious", "Playful", "Affectionate"],
     "about": "One of the smallest breeds, with a sepia-ticked coat of old ivory and brown, huge eyes and big ears. Singapuras make up for their size with energy and curiosity, and like to supervise everything from a high perch.",
     "funFact": "Singapore once used the Singapura as a tourism mascot called 'Kucinta', from the Malay words for cat and love.",
-    "look": { "fur": "#d8b88a", "mark": "#6a4a2e", "pattern": "ticked", "muzzle": "#f3e6cc", "spectacles": "#f3e6cc", "eyeliner": "#4a3020", "eyes": "#b7b33a", "eyeShape": "round", "earScale": 1.3, "tailTip": "#4a3020", "nose": "#c07a6a", "size": 0.82 }
+    "look": { "fur": "#d8b88a", "mark": "#6a4a2e", "pattern": "ticked", "muzzle": "#f3e6cc", "spectacles": "#f3e6cc", "eyeliner": "#4a3020", "eyes": "#b7b33a", "eyeShape": "round", "earScale": 1.3, "tailTip": "#4a3020", "nose": "#c07a6a", "size": 0.82 },
+    "colors": [
+      { "name": "Sepia agouti" }
+    ],
+    "colorNote": "Singapuras only come in sepia agouti."
   },
   {
     "id": "somali",
@@ -494,7 +745,13 @@
     "temperament": ["Active", "Playful", "Curious"],
     "about": "A longhaired Abyssinian, with the same warm ticked coat but a bushy, fox-like tail and full 'britches'. Somalis are lively, mischievous cats that love to play and rarely sit still for long.",
     "funFact": "Thanks to their colour and plumed tail, Somalis are nicknamed 'fox cats'.",
-    "look": { "fur": "#d48a4e", "mark": "#8a4a24", "pattern": "ticked", "eyeliner": "#5a2e14", "spectacles": "#eccaa0", "muzzle": "#eccaa0", "longHair": true, "ruff": "#dc9a60", "earScale": 1.3, "tufts": true, "tuftLen": 0.06, "tuftColor": "#8a4a24", "plume": true, "longTail": true, "tailThick": 1.6, "tailTip": "#6a3418", "eyes": "#b5a32a", "nose": "#c0603c" }
+    "look": { "fur": "#d48a4e", "mark": "#8a4a24", "pattern": "ticked", "eyeliner": "#5a2e14", "spectacles": "#eccaa0", "muzzle": "#eccaa0", "longHair": true, "ruff": "#dc9a60", "earScale": 1.3, "tufts": true, "tuftLen": 0.06, "tuftColor": "#8a4a24", "plume": true, "longTail": true, "tailThick": 1.6, "tailTip": "#6a3418", "eyes": "#b5a32a", "nose": "#c0603c" },
+    "colors": [
+      { "name": "Sorrel" },
+      { "name": "Ruddy", "fur": "#c47a3f", "mark": "#5a3018", "ruff": "#cf8a50", "tailTip": "#3a2010", "eyeliner": "#3a2010", "tuftColor": "#5a3018" },
+      { "name": "Blue", "fur": "#b4a49a", "mark": "#5e6670", "ruff": "#c0b2a8", "tailTip": "#4e5660", "eyeliner": "#4e5660", "tuftColor": "#5e6670", "spectacles": "#e4dad2", "muzzle": "#e4dad2" },
+      { "name": "Fawn", "fur": "#e0bfa0", "mark": "#b08a6e", "ruff": "#e8ccb0", "tailTip": "#a07a60", "eyeliner": "#a07a60", "tuftColor": "#b08a6e", "spectacles": "#f2e2d0", "muzzle": "#f2e2d0" }
+    ]
   },
   {
     "id": "sphynx",
@@ -506,7 +763,14 @@
     "temperament": ["Affectionate", "Energetic", "Attention-loving"],
     "about": "The hairless cat, the result of a natural genetic mutation. Sphynx cats feel warm and suede-like, love cuddling up for heat, and are big show-offs. With no fur to soak up skin oils, they need regular baths.",
     "funFact": "They aren't truly bald: most have a fine peach-fuzz you can feel when you stroke them.",
-    "look": { "fur": "#ebc0ac", "pattern": "solid", "eyes": "#7cc4a0", "eyeShape": "almond", "accent": "#f09a9a", "nose": "#d98a8a", "earScale": 1.35, "earSet": [0.35, 0.43, 0.72], "wrinkles": true, "whiskers": false, "slim": true, "tailThick": 0.65, "wedge": 0.35 }
+    "look": { "fur": "#ebc0ac", "pattern": "solid", "eyes": "#7cc4a0", "eyeShape": "almond", "accent": "#f09a9a", "nose": "#d98a8a", "earScale": 1.35, "earSet": [0.35, 0.43, 0.72], "wrinkles": true, "whiskers": false, "slim": true, "tailThick": 0.65, "wedge": 0.35 },
+    "colors": [
+      { "name": "Pink" },
+      { "name": "Black", "fur": "#4a4448", "nose": "#3a3438", "accent": "#8a6a70" },
+      { "name": "Blue", "fur": "#8a8e98", "nose": "#6a6e78" },
+      { "name": "Red", "fur": "#e8a880", "nose": "#d08070" },
+      { "name": "Calico", "patches": ["#b86a40", "#3a3438"] }
+    ]
   },
   {
     "id": "tonkinese",
@@ -518,7 +782,13 @@
     "temperament": ["Social", "Playful", "Affectionate"],
     "about": "A Siamese and Burmese cross that sits right between the two: a medium build, a softly rounded wedge head, and a 'mink' coat whose points blend gently into the body colour. Their eyes are a striking aqua. Tonks are sociable, playful and hate being left alone.",
     "funFact": "Tonkinese come in three coat types (pointed, mink and solid), and mink is the classic look.",
-    "look": { "fur": "#a98a62", "mark": "#4a3020", "pattern": "points", "eyes": "#3fc0b0", "nose": "#4a3020", "accent": "#c89a90", "wedge": 0.3, "earScale": 1.05 }
+    "look": { "fur": "#a98a62", "mark": "#4a3020", "pattern": "points", "eyes": "#3fc0b0", "nose": "#4a3020", "accent": "#c89a90", "wedge": 0.3, "earScale": 1.05 },
+    "colors": [
+      { "name": "Natural mink" },
+      { "name": "Champagne mink", "fur": "#d6bc98", "mark": "#8a6a4e", "nose": "#8a6a4e" },
+      { "name": "Blue mink", "fur": "#a8acb4", "mark": "#606878", "nose": "#606878" },
+      { "name": "Platinum mink", "fur": "#d8d2d0", "mark": "#9a8e94", "nose": "#9a8e94" }
+    ]
   },
   {
     "id": "toybob",
@@ -530,7 +800,13 @@
     "temperament": ["Playful", "Gentle", "Devoted"],
     "about": "A naturally tiny cat: a grown Toybob is about the size of a three- to six-month-old kitten. It has a short, kinked bobtail and is usually seal point with blue eyes. Toybobs are playful and devoted, and fit in well with families.",
     "funFact": "It's one of CFA's newest breeds, advancing to championship in 2025.",
-    "look": { "fur": "#efe3cf", "mark": "#3e2a20", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "round", "accent": "#d98c8c", "nose": "#4a3228", "bobTail": true, "stocky": true, "round": true, "size": 0.75 }
+    "look": { "fur": "#efe3cf", "mark": "#3e2a20", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "round", "accent": "#d98c8c", "nose": "#4a3228", "bobTail": true, "stocky": true, "round": true, "size": 0.75 },
+    "colors": [
+      { "name": "Seal point" },
+      { "name": "Blue point", "fur": "#eeeae6", "mark": "#6e7686", "nose": "#6e7686" },
+      { "name": "Red point", "fur": "#f7ecdf", "mark": "#d87a3a", "nose": "#e8987c" },
+      { "name": "Black & white", "fur": "#453e43", "pattern": null, "mark": null, "muzzle": "#f6f4f0", "whiteCheeks": true, "mittens": "#f6f4f0", "patches": null, "eyes": "#e0a030" }
+    ]
   },
   {
     "id": "turkish-angora",
@@ -542,7 +818,14 @@
     "temperament": ["Clever", "Playful", "Affectionate"],
     "about": "An ancient breed from central Turkey, best known in pure white with a silky, medium-long coat and a plumed tail. Its eyes can be blue, amber, green or odd. Angoras are elegant but bossy, and like to run the household.",
     "funFact": "Ankara Zoo has run a breeding programme for white Turkish Angoras since the early 1900s.",
-    "look": { "fur": "#fbfaf6", "eyes": "#5aa0f0", "eyeShape": "almond", "accent": "#f0b0b8", "nose": "#f0a0a8", "longHair": true, "ruff": "#ffffff", "plume": true, "longTail": true, "slim": true, "wedge": 0.3, "earScale": 1.2, "tufts": true, "tuftLen": 0.06, "tuftColor": "#fbfaf6" }
+    "look": { "fur": "#fbfaf6", "eyes": "#5aa0f0", "eyeShape": "almond", "accent": "#f0b0b8", "nose": "#f0a0a8", "longHair": true, "ruff": "#ffffff", "plume": true, "longTail": true, "slim": true, "wedge": 0.3, "earScale": 1.2, "tufts": true, "tuftLen": 0.06, "tuftColor": "#fbfaf6" },
+    "colors": [
+      { "name": "White" },
+      { "name": "Odd-eyed white", "eyes2": "#e8b22a" },
+      { "name": "Black", "fur": "#453e43", "ruff": "#3a3436", "tuftColor": "#453e43", "eyes": "#e0a030", "nose": "#2a2426" },
+      { "name": "Blue", "fur": "#9aa2ae", "ruff": "#b4bac4", "tuftColor": "#9aa2ae", "eyes": "#e0a030", "nose": "#6c7480" },
+      { "name": "Red tabby", "fur": "#e0a060", "mark": "#b05a24", "pattern": "tabby", "ruff": "#ecc090", "tuftColor": "#e0a060", "eyes": "#e0a030", "nose": "#e08870" }
+    ]
   },
   {
     "id": "turkish-van",
@@ -554,6 +837,12 @@
     "temperament": ["Active", "Clever", "Playful"],
     "about": "A big, powerful cat with a cashmere-soft, water-resistant coat. It's mostly white, with colour only on the head and tail, which is now called the 'van pattern'. Vans are energetic, love heights and often enjoy water.",
     "funFact": "They're nicknamed 'the swimming cat', and some happily paddle in shallow water.",
-    "look": { "fur": "#fbf8f2", "mark": "#c66a2a", "pattern": "van", "tailColor": "#c66a2a", "earBack": "#c66a2a", "eyes": "#e8b22a", "accent": "#f0a8b0", "longHair": true, "ruff": "#fbf8f2", "plume": true, "earScale": 1.1, "size": 1.08 }
+    "look": { "fur": "#fbf8f2", "mark": "#c66a2a", "pattern": "van", "tailColor": "#c66a2a", "earBack": "#c66a2a", "eyes": "#e8b22a", "accent": "#f0a8b0", "longHair": true, "ruff": "#fbf8f2", "plume": true, "earScale": 1.1, "size": 1.08 },
+    "colors": [
+      { "name": "Red & white" },
+      { "name": "Cream & white", "mark": "#e0b890", "tailColor": "#e0b890", "earBack": "#e0b890" },
+      { "name": "Black & white", "mark": "#453e43", "tailColor": "#453e43", "earBack": "#453e43" },
+      { "name": "Blue & white", "mark": "#8a929e", "tailColor": "#8a929e", "earBack": "#8a929e" }
+    ]
   }
 ]

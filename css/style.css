@@ -208,3 +208,13 @@ h2 { font: 13px var(--pixel); margin: 0; color: var(--gold); }
 .info .close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; stroke-linecap: square; shape-rendering: crispEdges; }
 .info .close:hover { border-color: var(--gold); color: var(--gold); }
 .note { color: var(--muted); margin: 0 0 10px; }
+
+/* ---------- coat colours on the info card ---------- */
+.colours { margin: 0 0 12px; }
+.colours-head { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; color: var(--muted); text-transform: uppercase; }
+.colours-head b { color: var(--ink); font-weight: normal; text-transform: none; font-size: 19px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
+.colour { width: 30px; height: 30px; padding: 0; border: 2px solid var(--edge-dark); box-shadow: 0 0 0 2px var(--edge); }
+.colour:hover, .colour:focus-visible { box-shadow: 0 0 0 2px var(--gold); outline: none; }
+.colour.on { box-shadow: 0 0 0 3px var(--gold); }
+.colours .note { margin: 6px 0 0; font-size: 18px; }

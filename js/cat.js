@@ -83,11 +83,12 @@ function spot(g, L, x, y, r, style, rand, sx = 1) {
 // stretches horizontally like spot(). keep(x, y) can veto a blob (to keep the face's middle clear).
 function patchBlobs(g, L, rand, n, area, r, sx = 1, keep = () => true) {
   const cols = L.patches || [];
+  n = Math.round(n * (L.patchy || 1));          // tortoiseshells are mottled all over
   for (let i = 0; i < n * 4 && n > 0; i++) {
     const x = area[0] + rand() * (area[2] - area[0]), y = area[1] + rand() * (area[3] - area[1]);
     if (!keep(x, y)) continue;
     g.fillStyle = cols[i % cols.length];
-    const rr = r * (0.7 + rand() * 0.6);
+    const rr = r * (0.7 + rand() * 0.6) * (L.patchy ? 1.2 : 1);
     for (let k = 0; k < 4; k++) ell(g, x + (rand() - 0.5) * rr * sx, y + (rand() - 0.5) * rr, rr * 0.75 * sx, rr * 0.7);
     n--;
   }
@@ -782,6 +783,7 @@ export function buildCat(look, seed = 'cat') {
     fur: '#d9a066', accent: '#f0a8b0', eyes: '#6b4a2a', nose: '#e58a96',
     pattern: 'solid', earScale: 1, size: 1, ...look,
   };
+  L.pattern = L.pattern || 'solid';          // a colour can switch a pattern off with null
   L.mark = L.mark || mix(L.fur, '#000000', 0.4);
   const rand = rng(seed);
   const trash = [];

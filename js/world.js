@@ -107,7 +107,7 @@ export async function createWorld(canvas, cats, { onPick, onBack, labels, onProg
 
   // ---- camera state ----
   const DIST = [5.8, 21];                                  // planet view zoom range
-  let spin = -15 * D2R, tilt = 0.55, dist = 14;         // planet view
+  let spin = -15 * D2R, tilt = 0.55, dist = 16;         // planet view: the whole planet, with a little room round it
   const NEAR = CAT_SCALE * 5;                            // default close-up distance
   let fYaw = 0, fPitch = 0.28, fDist = NEAR;            // close-up view round a cat
   let focused = null;

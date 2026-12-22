@@ -28,6 +28,7 @@ try {
 const world = createWorld($('#scene'), cats, {
   labels: $('#labels'),
   onPick: (id) => { location.hash = `#/cat/${id}`; },
+  onBack: () => { location.hash = '#/'; },
 });
 
 const visible = () => cats.filter((c) => c.name.toLowerCase().includes(query));
@@ -47,7 +48,7 @@ function renderList() {
 function renderInfo(c) {
   const stat = (label, value) => (value ? `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>` : '');
   infoEl.innerHTML = `
-    <button class="close" data-close aria-label="Back to the planet">✕</button>
+    <button class="close" data-close aria-label="Back to the planet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2 8 8M8 2 2 8"/></svg></button>
     <h2>${esc(c.name)}</h2>
     <dl class="stats">
       ${stat('Origin', c.origin)}

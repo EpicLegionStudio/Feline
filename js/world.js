@@ -37,7 +37,7 @@ const D2R = Math.PI / 180;
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-export function createWorld(canvas, cats, { onPick, labels }) {
+export function createWorld(canvas, cats, { onPick, onBack, labels }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
   renderer.setPixelRatio(1);
 
@@ -92,16 +92,21 @@ export function createWorld(canvas, cats, { onPick, labels }) {
   let fYaw = 0, fPitch = 0.28, fDist = NEAR;            // close-up view round a cat
   let focused = null;
   let blend = 0;            // 0 = planet view, 1 = close-up
-  let tween = null;         // { from: {spin, tilt, blend}, to: {...}, t }
-  let idle = 0;
+  let tween = null;         // { from: {spin, tilt, blend}, to: {...}, t, dur, glide? }
+  let idle = 99;            // seconds since you last dragged or zoomed (starts "long ago": spin right away)
+  const SPIN_SPEED = 0.09;  // radians a second: one turn a little over a minute
+  let autoSpeed = SPIN_SPEED;
 
   const planetPose = () => ({ pos: new THREE.Vector3(0, 0, dist), look: new THREE.Vector3() });
+  // close-up camera round a cat standing at radius r (a glide between two cats blends both cats' values)
   function focusPose() {
-    const r = focused.r;
+    const g = tween && tween.glide ? ease(tween.t) : 1;
+    const r = tween && tween.glide ? THREE.MathUtils.lerp(tween.fromCat.r, focused.r, g) : focused.r;
+    const size = tween && tween.glide ? THREE.MathUtils.lerp(tween.fromCat.model.size, focused.model.size, g) : focused.model.size;
     const n = new THREE.Vector3(0, Math.sin(FOCUS_ELEV), Math.cos(FOCUS_ELEV));
     const p = n.clone().multiplyScalar(r);
     const front = new THREE.Vector3(0, -Math.cos(FOCUS_ELEV), Math.sin(FOCUS_ELEV)).applyAxisAngle(n, fYaw);
-    const look = p.clone().addScaledVector(n, CAT_SCALE * 0.87 * focused.model.size);
+    const look = p.clone().addScaledVector(n, CAT_SCALE * 0.87 * size);
     const pos = look.clone().addScaledVector(n, Math.sin(fPitch) * fDist).addScaledVector(front, Math.cos(fPitch) * fDist);
     return { pos, look };
   }
@@ -110,18 +115,23 @@ export function createWorld(canvas, cats, { onPick, labels }) {
   function focus(id) {
     const c = placed.find((x) => x.id === id);
     if (!c) return;
-    if (focused && focused !== c && blend > 0.5) {
-      // hop between cats through the planet view so the trip reads as travel
-      tween = { from: { spin, tilt, blend }, to: { ...focusSpinTilt(c), blend: 1 }, t: 0, via: true, next: c };
+    if (c === focused && !(tween && tween.release)) return;
+    if (focused && blend > 0.5 && !(tween && tween.release)) {
+      // already looking at a cat: glide straight over the planet to the next one, rising a little on long trips
+      const far = homes[placed.indexOf(focused)].angleTo(homes[placed.indexOf(c)]) / Math.PI;   // 0..1
+      tween = {
+        glide: true, fromCat: focused, far, t: 0, dur: 1.3 + far * 2.2,
+        from: { spin, tilt, blend: 1, fYaw, fPitch, fDist }, to: { ...focusSpinTilt(c), blend: 1 },
+      };
     } else {
-      focused = c;
-      tween = { from: { spin, tilt, blend }, to: { ...focusSpinTilt(c), blend: 1 }, t: 0 };
+      tween = { from: { spin, tilt, blend }, to: { ...focusSpinTilt(c), blend: 1 }, t: 0, dur: 1.5 };
+      fYaw = 0; fPitch = 0.28; fDist = NEAR;
     }
-    fYaw = 0; fPitch = 0.28; fDist = NEAR;
+    focused = c;
   }
   function unfocus() {
     if (!focused) return;
-    tween = { from: { spin, tilt, blend }, to: { spin, tilt: THREE.MathUtils.clamp(tilt, -TILT_LIMIT, TILT_LIMIT), blend: 0 }, t: 0, release: true };
+    tween = { from: { spin, tilt, blend }, to: { spin, tilt: THREE.MathUtils.clamp(tilt, -TILT_LIMIT, TILT_LIMIT), blend: 0 }, t: 0, dur: 1.5, release: true };
   }
 
   // ---- input: drag to spin (or to look round the focused cat), wheel / pinch to zoom, click to pick ----
@@ -180,9 +190,11 @@ export function createWorld(canvas, cats, { onPick, labels }) {
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const hit = ray.intersectObjects(placed.map((c) => c.holder), true)[0];
-    if (!hit) return;
-    const c = placed.find((x) => { let o = hit.object; while (o && o !== x.holder) o = o.parent; return o === x.holder; });
-    if (!c) return;
+    const c = hit && placed.find((x) => { let o = hit.object; while (o && o !== x.holder) o = o.parent; return o === x.holder; });
+    if (!c) {
+      if (focused && !tween) onBack();          // clicking anywhere but a cat goes back to the planet
+      return;
+    }
     if (c === focused && blend > 0.99) c.model.hop();
     else onPick(c.id);
   }
@@ -224,21 +236,26 @@ export function createWorld(canvas, cats, { onPick, labels }) {
     idle += dt;
 
     if (tween) {
-      tween.t = Math.min(1, tween.t + dt / (tween.via ? 2.2 : 1.5));
+      tween.t = Math.min(1, tween.t + dt / tween.dur);
       const e = ease(tween.t);
-      // a trip between two cats lifts off to the planet view half-way, then comes back down
-      const b = tween.via ? Math.abs(1 - 2 * e) : THREE.MathUtils.lerp(tween.from.blend, tween.to.blend, e);
-      if (tween.via && e >= 0.5 && tween.next) { focused = tween.next; tween.next = null; }
       spin = tween.from.spin + wrap(tween.to.spin - tween.from.spin) * e;
       tilt = THREE.MathUtils.lerp(tween.from.tilt, tween.to.tilt, e);
-      blend = b;
+      blend = THREE.MathUtils.lerp(tween.from.blend, tween.to.blend, e);
+      if (tween.glide) {
+        // swing the camera back round to the front of the new cat and lift a little mid-trip
+        fYaw = tween.from.fYaw * (1 - e);
+        fPitch = THREE.MathUtils.lerp(tween.from.fPitch, 0.28, e);
+        fDist = THREE.MathUtils.lerp(tween.from.fDist, NEAR, e) * (1 + Math.sin(Math.PI * e) * tween.far * 1.6);
+      }
       if (tween.t >= 1) {
         if (tween.release) focused = null;
         tween = null;
       }
-    } else if (!focused && idle > 5) {
-      spin += dt * 0.035;                                   // the planet turns slowly by itself
     }
+    // the planet turns by itself; it stops while you drag and eases back in two seconds after you let go
+    const wantSpin = !focused && !tween && pointers.size === 0 && idle > 2 ? SPIN_SPEED : 0;
+    autoSpeed += (wantSpin - autoSpeed) * Math.min(1, dt * 2);
+    if (!tween) spin += autoSpeed * dt;
     planet.rotation.set(tilt, spin, 0);
 
     const a = planetPose();

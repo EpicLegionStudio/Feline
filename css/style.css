@@ -198,10 +198,13 @@ h2 { font: 13px var(--pixel); margin: 0; color: var(--gold); }
   background: none;
   border: 2px solid var(--edge);
   color: var(--ink);
-  font: inherit;
   width: 30px;
   height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
   cursor: pointer;
 }
+.info .close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; stroke-linecap: square; shape-rendering: crispEdges; }
 .info .close:hover { border-color: var(--gold); color: var(--gold); }
 .note { color: var(--muted); margin: 0 0 10px; }

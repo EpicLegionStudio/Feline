@@ -629,12 +629,9 @@ export function buildCat(look, seed = 'cat') {
   cat.add(body);
 
   if (L.longHair) {
-    // a fluffy bib round the neck, its hem cut into points; very fluffy cats (Persian) get a whole puffy
-    // coat instead, reaching down to the legs
-    const bibRings = L.fluffy
-      ? [[0.68, 0.1, 0.09, 0], [0.6, 0.22, 0.2, 0], [0.45, 0.27 * build, 0.25, 0, 0.18, 0.05], [0.27, 0.26 * build, 0.24, 0, 0.32, 0.09]]
-      : [[0.68, 0.09, 0.08, 0], [0.6, 0.19, 0.17, 0], [0.47, 0.21 * build, 0.2, 0, 0.07, 0.05]];
-    const bibTris = ringMesh(bibRings, 12, new THREE.Vector3(0, 0.5, 0));
+    // a fluffy bib round the neck, its hem cut into points
+    const bibTris = ringMesh([[0.68, 0.09, 0.08, 0], [0.6, 0.19, 0.17, 0], [0.47, 0.21 * build, 0.2, 0, 0.07, 0.05]], 12,
+      new THREE.Vector3(0, 0.6, 0));
     const bib = new THREE.BufferGeometry();
     bib.setAttribute('position', new THREE.Float32BufferAttribute(bibTris.flatMap((t) => t.flatMap((v) => [v.x, v.y, v.z])), 3));
     bib.computeVertexNormals();

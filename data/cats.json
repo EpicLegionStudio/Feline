@@ -46,7 +46,7 @@
     "temperament": ["Calm", "Affectionate", "Quiet"],
     "about": "Known for a long, luxurious coat, a round face and a short muzzle. Persians are relaxed lap cats that prefer a calm home to climbing the curtains. Their coat needs daily brushing to stay tangle-free.",
     "funFact": "Persians are one of the oldest known breeds and were brought to Europe in the 1600s.",
-    "look": { "fur": "#f5f2ec", "pattern": "solid", "eyes": "#e0802a", "eyeShape": "round", "accent": "#f0b0b8", "nose": "#f08a9c", "longHair": true, "fluffy": true, "puffy": true, "stocky": true, "flatFace": true, "round": true, "earShape": "round", "earScale": 0.58, "earSet": [0.41, 0.37, 0.85], "tailThick": 2.3 }
+    "look": { "fur": "#f5f2ec", "pattern": "solid", "eyes": "#e0802a", "eyeShape": "round", "accent": "#f0b0b8", "nose": "#f08a9c", "longHair": true, "puffy": true, "stocky": true, "flatFace": true, "round": true, "earShape": "round", "earScale": 0.58, "earSet": [0.41, 0.37, 0.85], "tailThick": 2.3 }
   },
   {
     "id": "bengal",

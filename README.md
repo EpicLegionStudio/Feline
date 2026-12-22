@@ -55,18 +55,29 @@ Add an object to `data/cats.json`:
 {
   "id": "abyssinian",               // used in the URL: #/cat/abyssinian
   "name": "Abyssinian",
-  "place": [9, 39],                  // where it stands on the planet: [latitude, longitude]
+  "place": [9, 39],                  // its home on the planet: [latitude, longitude]. Cats that share a
+                                     // crowded spot (Britain has nine) are nudged apart on the same landmass
+  "placeNote": "Optional: shown on its card when the home spot needs explaining.",
   "origin": "…", "lifespan": "…", "weight": "…",
   "temperament": ["Active", "Curious"],
   "about": "A short paragraph.",
   "funFact": "Optional.",
   "look": {
     "fur": "#c98a4a", "mark": "#6b4022",   // coat + marking colour
-    "pattern": "tabby",              // solid | tabby | stripes | spots | points
+    "pattern": "tabby",              // solid | tabby | stripes | spots | points | ticked | van | roan
+    "tabbyStyle": null,              // "classic": bullseye swirls instead of stripes (American Shorthair)
+    "patches": null,                 // calico / tortie / bicolour patch colours, e.g. ["#d9822b", "#2b2421"]
+    "shade": null,                   // shaded / tipped coat colour along the back (Burmilla)
+    "roan": null, "roanAlpha": 1,    // roan: the light hairs mixed in (Lykoi, Korat)
+    "mask": null,                    // bare mask round the eyes and nose (Lykoi)
+    "curly": false,                  // rex coats: true (curls) | "wire" (crimped, American Wirehair)
+    "faceSpots": null,               // spots only: how many spots on the face
     "markAlpha": 1,                   // fainter markings (sand cat: 0.55)
     "rosettes": "filled",            // spots only: "filled" (Bengal two-tone) | "open" (snow leopard)
     "faceStripes": false,             // spots only: forehead + eyeliner lines
     "eyes": "#9cc24a", "eyeShape": "oval", // oval | round (Persian, British) | almond (Siamese, Sphynx)
+    "eyes2": null,                   // a second eye colour: odd eyes (Khao Manee)
+    "eyeliner": null, "spectacles": null, // dark rims with a flick (Mau, Burmilla); pale rims (Abyssinian)
     "muzzle": "#f1e2c6",             // light muzzle + belly
     "whiteCheeks": false, "browSpots": null, // tiger: white cheeks, white spots over the eyes
     "blaze": null, "mittens": null,  // Ragdoll: white V on the mask, white paws
@@ -76,10 +87,12 @@ Add an object to `data/cats.json`:
     "earScale": 1, "earSet": [0.31, 0.26, 0.45], // ear size; [x, y, outward tilt] on the head
     "earBack": null, "earSpot": null, // ear back colour, white spot on the back (tiger)
     "tufts": false, "tuftLen": 0.14,  // ear tufts (lynx, Maine Coon)
+    "earFold": false, "earCurl": false, // Scottish Fold / American Curl
     "round": false, "flatFace": false, "wedge": 0, // head shape; wedge 0..1 narrows the jaw
     "slim": false, "stocky": false, "longHair": false, "ruff": null, "cheekFluff": false, // true | "big"
     "mane": null,                      // lion mane colour
-    "shortTail": false, "longTail": false, "tailThick": 1, "tailTip": null,
+    "shortTail": false, "longTail": false, "tailThick": 1, "tailTip": null, "tailColor": null,
+    "bobTail": false, "noTail": false, "plume": false, // pom-pom tail; tailless (Manx); bushy plume
     "ringTail": false, "legRings": false, "tailTuft": false,
     "size": 1
   }
@@ -97,6 +110,6 @@ The model is generated from `look`, so a new cat needs no 3D files. Only `fur` i
 
 ## Ideas for next steps
 
-- More cats, plus a photo or sources link per entry
+- A photo or sources link per entry
 - Compare two cats side by side
 - Meow and purr sounds when you pet a cat

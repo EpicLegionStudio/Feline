@@ -10,12 +10,18 @@ export const dirFromLatLon = (lat, lon) => new THREE.Vector3(
 export const latLonFromDir = (d) => [Math.asin(THREE.MathUtils.clamp(d.y, -1, 1)) / D2R, Math.atan2(d.x, d.z) / D2R];
 
 const SEA_FLOOR = 0.975;
+const SHELF = 0.993;      // sea floor next to a coast: shallow, so the waterline falls halfway to the land
 const GROUND = 1.006;
 
 // height of the ground (1 = sea level) at a spot, and which landmass it belongs to
 function ground(lat, lon) {
   const land = landAt(lat, lon);
-  if (!land) return { land, h: lat > 80 ? 1.003 : SEA_FLOOR };          // the Arctic: flat sea ice
+  if (!land) {
+    if (lat > 80) return { land, h: 1.003 };                              // the Arctic: flat sea ice
+    const coast = [[1.3, 0], [-1.3, 0], [0, 1.3], [0, -1.3], [0.9, 0.9], [0.9, -0.9], [-0.9, 0.9], [-0.9, -0.9]]
+      .some(([a, b]) => landAt(lat + a, lon + b / Math.max(0.2, Math.cos(lat * D2R))));
+    return { land, h: coast ? SHELF : SEA_FLOOR };
+  }
   return { land, h: GROUND + elevation(lat, lon) + noise(lat, lon) * 0.004 };
 }
 
@@ -29,25 +35,66 @@ export function buildPlanet(avoid = []) {
   const rand = rng('feline-planet');
   const tint = (hex, j) => new THREE.Color(hex).multiplyScalar(1 + (j - 0.5) * 0.12);
 
-  // ---- land: a finely split icosahedron, each corner lifted to the ground height there ----
-  const geo = new THREE.IcosahedronGeometry(1, 30);
-  const pos = geo.attributes.position;
-  const v = new THREE.Vector3();
-  const info = [];
-  for (let i = 0; i < pos.count; i++) {
-    v.fromBufferAttribute(pos, i).normalize();
-    const [lat, lon] = latLonFromDir(v);
-    const g = ground(lat, lon);
-    info.push(g);
-    pos.setXYZ(i, v.x * g.h, v.y * g.h, v.z * g.h);
+  // ---- land: a split icosahedron, each corner lifted to the ground height there. Triangles on a
+  // coastline are split twice more, so narrow places like Britain and small islands keep their shape. ----
+  const verts = new Map();
+  const keyOf = (d) => d.x.toFixed(5) + ',' + d.y.toFixed(5) + ',' + d.z.toFixed(5);
+  const vert = (d) => {
+    const key = keyOf(d);
+    let p = verts.get(key);
+    if (!p) { p = { d, key, ...ground(...latLonFromDir(d)) }; verts.set(key, p); }
+    return p;
+  };
+  const base = new THREE.IcosahedronGeometry(1, 36).attributes.position;
+  let tris = [];
+  for (let i = 0; i < base.count; i += 3) {
+    tris.push([0, 1, 2].map((k) => vert(new THREE.Vector3().fromBufferAttribute(base, i + k).normalize())));
   }
-  const colors = new Float32Array(pos.count * 3);
+  const isLand = (d) => !!landAt(...latLonFromDir(d));
+  const onCoast = (t) => {
+    const first = !!t[0].land;
+    if (t.some((p) => !!p.land !== first)) return true;
+    const m = (a, b) => a.d.clone().add(b.d).normalize();
+    return [m(t[0], t[1]), m(t[1], t[2]), m(t[2], t[0]), t[0].d.clone().add(t[1].d).add(t[2].d).normalize()]
+      .some((d) => isLand(d) !== first);
+  };
+  const edgeKey = (a, b) => (a.key < b.key ? a.key + '|' + b.key : b.key + '|' + a.key);
+  for (let level = 0; level < 2; level++) {
+    const split = tris.map(onCoast);
+    const uses = new Map();
+    tris.forEach((t, i) => {
+      if (split[i]) for (let k = 0; k < 3; k++) { const e = edgeKey(t[k], t[(k + 1) % 3]); uses.set(e, (uses.get(e) || 0) + 1); }
+    });
+    const mids = new Map();
+    const mid = (a, b) => {
+      const e = edgeKey(a, b);
+      if (mids.has(e)) return mids.get(e);
+      const d = a.d.clone().add(b.d).normalize();
+      let p;
+      if (uses.get(e) === 2) p = vert(d);
+      else {
+        // the triangle across this edge stays whole: put the new corner exactly on the shared edge (no cracks)
+        const h = a.d.clone().multiplyScalar(a.h).add(b.d.clone().multiplyScalar(b.h)).multiplyScalar(0.5).length();
+        p = { d, key: 'm' + e, h, land: h > 1 ? a.land || b.land : null };
+      }
+      mids.set(e, p);
+      return p;
+    };
+    const next = [];
+    tris.forEach((t, i) => {
+      if (!split[i]) { next.push(t); return; }
+      const [a, b, c] = t, ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+      next.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]);
+    });
+    tris = next;
+  }
+  const posArr = new Float32Array(tris.length * 9);
+  const colors = new Float32Array(tris.length * 9);
   const c = new THREE.Vector3();
-  for (let i = 0; i < pos.count; i += 3) {
-    c.set(0, 0, 0);
-    for (let k = 0; k < 3; k++) c.add(v.fromBufferAttribute(pos, i + k));
-    const [lat, lon] = latLonFromDir(c.normalize());
-    const g = [info[i], info[i + 1], info[i + 2]];
+  tris.forEach((g, i) => {
+    g.forEach((p, k) => posArr.set([p.d.x * p.h, p.d.y * p.h, p.d.z * p.h], i * 9 + k * 3));
+    c.copy(g[0].d).add(g[1].d).add(g[2].d).normalize();
+    const [lat, lon] = latLonFromDir(c);
     const landCorners = g.filter((x) => x.land).length;
     const h = (g[0].h + g[1].h + g[2].h) / 3;
     let key;
@@ -55,15 +102,18 @@ export function buildPlanet(avoid = []) {
     else if (landCorners < 3) key = Math.abs(lat) > 62 ? 'snow' : 'beach';
     else key = biome(lat, lon, g[0].land, h - GROUND);
     const col = tint(COLORS[key], noise(lat * 3.1, lon * 2.7));
-    for (let k = 0; k < 3; k++) col.toArray(colors, (i + k) * 3);
-  }
+    for (let k = 0; k < 3; k++) col.toArray(colors, i * 9 + k * 3);
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geo.computeVertexNormals();
   const land = new THREE.Mesh(geo, mat({ vertexColors: true }));
   group.add(land);
+  const v = new THREE.Vector3();
 
   // ---- sea: a coarser faceted ball, lighter in the shallows near the coasts ----
-  const sea = new THREE.IcosahedronGeometry(1, 24);
+  const sea = new THREE.IcosahedronGeometry(1, 30);
   const sp = sea.attributes.position;
   const seaCol = new Float32Array(sp.count * 3);
   for (let i = 0; i < sp.count; i += 3) {
@@ -86,12 +136,13 @@ export function buildPlanet(avoid = []) {
   };
 
   // ---- trees: pines in the north, round trees elsewhere, none in deserts, snow or near a cat ----
-  const pineGeo = new THREE.ConeGeometry(0.009, 0.034, 5).translate(0, 0.024, 0);
-  const roundGeo = new THREE.IcosahedronGeometry(0.011, 0).translate(0, 0.022, 0);
-  const trunkGeo = new THREE.CylinderGeometry(0.0022, 0.0028, 0.012, 4).translate(0, 0.006, 0);
+  // (a bit smaller than the cats, and sunk slightly so they never float over a facet)
+  const pineGeo = new THREE.ConeGeometry(0.0034, 0.013, 5).translate(0, 0.0125, 0);
+  const roundGeo = new THREE.IcosahedronGeometry(0.0042, 0).translate(0, 0.0115, 0);
+  const trunkGeo = new THREE.CylinderGeometry(0.0009, 0.0011, 0.01, 4).translate(0, 0.003, 0);
   const spots = { pine: [], round: [] };
   const up = new THREE.Vector3(0, 1, 0);
-  for (let tries = 0; tries < 9000 && spots.pine.length + spots.round.length < 700; tries++) {
+  for (let tries = 0; tries < 30000 && spots.pine.length + spots.round.length < 2600; tries++) {
     const lat = Math.asin(rand() * 2 - 1) / D2R, lon = rand() * 360 - 180;
     const g = ground(lat, lon);
     if (!g.land) continue;
@@ -99,9 +150,9 @@ export function buildPlanet(avoid = []) {
     const kind = biome(lat, lon, g.land, g.h - GROUND);
     if (kind === 'snow' || kind === 'desert' || (kind === 'tundra' && rand() < 0.7) || (kind === 'savanna' && rand() < 0.75)) continue;
     const dir = dirFromLatLon(lat, lon);
-    if (avoid.some((a) => a.angleTo(dir) < 2.8 * D2R)) continue;
+    if (avoid.some((a) => a.angleTo(dir) < 0.9 * D2R)) continue;
     const m = new THREE.Matrix4().compose(
-      dir.clone().multiplyScalar(groundAt(dir) - 0.001),
+      dir.clone().multiplyScalar(g.h - 0.003),
       new THREE.Quaternion().setFromUnitVectors(up, dir).multiply(new THREE.Quaternion().setFromAxisAngle(up, rand() * 6.3)),
       new THREE.Vector3().setScalar(0.8 + rand() * 0.5));
     (kind === 'boreal' || kind === 'tundra' ? spots.pine : spots.round).push({ m, kind });
@@ -121,18 +172,18 @@ export function buildPlanet(avoid = []) {
   // ---- clouds: puffy faceted blobs drifting round the planet ----
   const clouds = new THREE.Group();
   const cloudM = mat({ color: '#ffffff', emissive: '#9aa0b8' });
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 22; i++) {
     const cloud = new THREE.Group();
     const n = 3 + Math.floor(rand() * 3);
     for (let k = 0; k < n; k++) {
-      const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(0.03 + rand() * 0.025, 1), cloudM);
-      blob.position.set((k - n / 2) * 0.035, rand() * 0.012, (rand() - 0.5) * 0.03);
+      const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(0.018 + rand() * 0.015, 1), cloudM);
+      blob.position.set((k - n / 2) * 0.021, rand() * 0.007, (rand() - 0.5) * 0.018);
       blob.scale.y = 0.7;
       cloud.add(blob);
     }
     const lat = (rand() - 0.5) * 140, lon = rand() * 360 - 180;
     const dir = dirFromLatLon(lat, lon);
-    cloud.position.copy(dir).multiplyScalar(1.14);
+    cloud.position.copy(dir).multiplyScalar(1.075);
     cloud.quaternion.setFromUnitVectors(up, dir);
     clouds.add(cloud);
   }

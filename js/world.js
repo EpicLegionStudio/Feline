@@ -6,6 +6,7 @@ import { snap } from './ps1.js';
 import { buildCat } from './cat.js';
 import { buildPlanet, dirFromLatLon } from './planet.js';
 import { buildSpace, LIGHT_DIR } from './space.js';
+import { spreadOut } from './geo.js';
 
 const POST_VERT = /* glsl */ `
 varying vec2 vUv;
@@ -29,7 +30,8 @@ void main() {
 }`;
 
 const R = 5;                 // planet radius
-const CAT_SCALE = 0.42;      // cats are big next to the planet, tiny-planet style
+const CAT_SCALE = 0.115;     // small enough that Britain's nine breeds all fit on Britain
+const SPACING = 1.7;         // degrees kept between neighbouring cats
 const FOCUS_ELEV = 78 * Math.PI / 180;   // where a focused cat ends up: near the top, leaning towards you
 const TILT_LIMIT = 1.1;      // how far the poles can be tipped towards you while spinning
 const D2R = Math.PI / 180;
@@ -58,7 +60,9 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
   // ---- the planet, spun by `spin` (round its own axis) and `tilt` (poles towards / away from you) ----
   const planet = new THREE.Group();
   scene.add(planet);
-  const homes = cats.map((c) => dirFromLatLon(c.place[0], c.place[1]));
+  // where each cat stands: its breed's home, nudged apart from neighbours (but never off its landmass)
+  const spots = spreadOut(cats.map((c) => c.place), SPACING);
+  const homes = spots.map(([lat, lon]) => dirFromLatLon(lat, lon));
   const ground = buildPlanet(homes);
   ground.group.scale.setScalar(R);
   planet.add(ground.group);
@@ -83,11 +87,12 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
     label.textContent = c.name;
     label.addEventListener('click', () => onPick(c.id));
     labels.append(label);
-    return { id: c.id, lat: c.place[0], lon: c.place[1], r, holder, model, label, offset: i * 1.37 };
+    return { id: c.id, lat: spots[i][0], lon: spots[i][1], r, holder, model, label, offset: i * 1.37 };
   });
 
   // ---- camera state ----
-  let spin = -15 * D2R, tilt = 0.55, dist = 17;        // planet view
+  const DIST = [5.8, 21];                                  // planet view zoom range
+  let spin = -15 * D2R, tilt = 0.55, dist = 14;         // planet view
   const NEAR = CAT_SCALE * 5;                            // default close-up distance
   let fYaw = 0, fPitch = 0.28, fDist = NEAR;            // close-up view round a cat
   let focused = null;
@@ -97,7 +102,17 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
   const SPIN_SPEED = 0.09;  // radians a second: one turn a little over a minute
   let autoSpeed = SPIN_SPEED;
 
-  const planetPose = () => ({ pos: new THREE.Vector3(0, 0, dist), look: new THREE.Vector3() });
+  // planet view: from far away it looks at the planet's centre; zoomed in close, it tips towards the
+  // horizon (looking north, so the cats, who face south, face you) and you see them standing
+  function planetPose() {
+    const alt = dist - R;
+    const far = THREE.MathUtils.clamp((alt - 0.8) / 6.5, 0, 1);
+    const p = 1.15 * Math.pow(1 - far, 1.3);
+    return {
+      pos: new THREE.Vector3(0, -Math.sin(p) * alt, R + Math.cos(p) * alt),
+      look: new THREE.Vector3(0, 0, R * (1 - far)),
+    };
+  }
   // close-up camera round a cat standing at radius r (a glide between two cats blends both cats' values)
   function focusPose() {
     const g = tween && tween.glide ? ease(tween.t) : 1;
@@ -164,8 +179,9 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
       fYaw -= dx * k;
       fPitch = THREE.MathUtils.clamp(fPitch + dy * k * 0.6, 0.05, 1.2);
     } else {
-      spin += dx * k * (dist / 17);
-      tilt = THREE.MathUtils.clamp(tilt + dy * k * (dist / 17), -TILT_LIMIT, TILT_LIMIT);
+      const slow = (dist - R * 0.9) / 8;          // drag the ground about as fast as the pointer moves
+      spin += dx * k * slow;
+      tilt = THREE.MathUtils.clamp(tilt + dy * k * slow, -TILT_LIMIT, TILT_LIMIT);
     }
   });
   const release = (e) => {
@@ -179,7 +195,7 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
   function zoom(delta) {
     idle = 0;
     if (focused) fDist = THREE.MathUtils.clamp(fDist * Math.exp(delta * 0.0012), NEAR * 0.5, NEAR * 2);
-    else dist = THREE.MathUtils.clamp(dist * Math.exp(delta * 0.0012), 8.5, 26);
+    else dist = R + THREE.MathUtils.clamp((dist - R) * Math.exp(delta * 0.0015), DIST[0] - R, DIST[1] - R);
   }
   canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY); }, { passive: false });
 
@@ -229,7 +245,7 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
 
   // ---- frame loop ----
   const clock = new THREE.Clock();
-  const tmp = new THREE.Vector3(), toCam = new THREE.Vector3(), n = new THREE.Vector3();
+  const tmp = new THREE.Vector3(), toCam = new THREE.Vector3(), n = new THREE.Vector3(), look = new THREE.Vector3();
   renderer.setAnimationLoop(() => {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
@@ -245,7 +261,7 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
         // swing the camera back round to the front of the new cat and lift a little mid-trip
         fYaw = tween.from.fYaw * (1 - e);
         fPitch = THREE.MathUtils.lerp(tween.from.fPitch, 0.28, e);
-        fDist = THREE.MathUtils.lerp(tween.from.fDist, NEAR, e) * (1 + Math.sin(Math.PI * e) * tween.far * 1.6);
+        fDist = THREE.MathUtils.lerp(tween.from.fDist, NEAR, e) * (1 + Math.sin(Math.PI * e) * Math.sqrt(tween.far) * 5);
       }
       if (tween.t >= 1) {
         if (tween.release) focused = null;
@@ -272,15 +288,34 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
 
     ground.update(dt);
     space.update(t);
+    // in a close-up, neighbours stay in the background but any that would block the view are hidden
+    const focusD = focused ? focused.holder.getWorldPosition(tmp).distanceTo(camera.position) : 0;
+    // from the planet view, cats round the far side are skipped (not drawn, not animated)
     for (const c of placed) {
+      c.holder.getWorldPosition(tmp);
+      if (blend < 0.5) {
+        n.copy(tmp).normalize();
+        c.holder.visible = toCam.subVectors(camera.position, tmp).normalize().dot(n) > -0.2;
+      } else c.holder.visible = c === focused || tmp.distanceTo(camera.position) > focusD + CAT_SCALE;
+      if (!c.holder.visible) continue;
       c.model.update(t + c.offset, dt);
-      c.holder.visible = c === focused || blend < 0.5 || c.holder.getWorldPosition(tmp).distanceTo(camera.position) > NEAR * 1.6;
+      // every cat turns to face you and lifts its head when you look down on it (the cat you're
+      // visiting in a close-up stays put, so you can walk round it)
+      const v = c.holder.worldToLocal(look.copy(camera.position));
+      const still = c === focused && blend > 0.5;
+      const yaw = still ? 0 : Math.atan2(v.x, v.z);
+      const up = still ? 0 : THREE.MathUtils.clamp(Math.atan2(v.y - CAT_SCALE, Math.hypot(v.x, v.z)) * 0.5, 0, 0.4);
+      c.yaw = (c.yaw || 0) + wrap(yaw - (c.yaw || 0)) * Math.min(1, dt * 4);
+      c.up = (c.up || 0) + (up - (c.up || 0)) * Math.min(1, dt * 4);
+      c.model.group.rotation.y = c.yaw;
+      c.model.setLook(c.up);
     }
     for (const cloud of ground.clouds.children) {
       cloud.visible = blend < 0.5 || cloud.getWorldPosition(tmp).distanceTo(camera.position) > NEAR * 2.4;
     }
 
-    // name tags over the cats you can see from the planet view
+    // name tags over the cats you can see from the planet view. The cats facing you most squarely get
+    // theirs first; a tag that would overlap one already placed is left out (zoom in to see it).
     const showTags = blend < 0.15;
     const rect = canvas.getBoundingClientRect();
     const tags = [];
@@ -291,22 +326,20 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
       const facing = n.dot(toCam);
       if (!showTags || facing < 0.35) { c.label.hidden = true; continue; }
       tmp.addScaledVector(n, 2.0 * CAT_SCALE * c.model.size).project(camera);
-      c.label.hidden = false;
-      c.label.style.opacity = Math.min(1, (facing - 0.35) * 5).toFixed(2);
-      tags.push({ c, x: (tmp.x * 0.5 + 0.5) * rect.width, y: (-tmp.y * 0.5 + 0.5) * rect.height });
+      tags.push({ c, facing, x: (tmp.x * 0.5 + 0.5) * rect.width, y: (-tmp.y * 0.5 + 0.5) * rect.height });
     }
-    tags.sort((a, b) => b.y - a.y);
+    tags.sort((a, b) => b.facing - a.facing);
     const taken = [];
     for (const tag of tags) {
-      const w = tag.c.label.offsetWidth, h = tag.c.label.offsetHeight;
-      let x0 = tag.x - w / 2, y1 = tag.y;
-      for (let k = 0; k < 6; k++) {
-        const clash = taken.find((r) => x0 < r.x1 + 2 && x0 + w > r.x0 - 2 && y1 - h < r.y1 + 2 && y1 > r.y0 - 2);
-        if (!clash) break;
-        y1 = clash.y0 - 3;
-      }
-      taken.push({ x0, x1: x0 + w, y0: y1 - h, y1 });
-      tag.c.label.style.transform = `translate(${x0}px, ${y1 - h}px)`;
+      const { label } = tag.c;
+      label.hidden = false;
+      if (!tag.c.w) { tag.c.w = label.offsetWidth; tag.c.h = label.offsetHeight; }   // measured once
+      const w = tag.c.w, h = tag.c.h;
+      const x0 = tag.x - w / 2, y0 = tag.y - h;
+      if (taken.some((r) => x0 < r.x1 + 3 && x0 + w > r.x0 - 3 && y0 < r.y1 + 2 && y0 + h > r.y0 - 2)) { label.hidden = true; continue; }
+      taken.push({ x0, x1: x0 + w, y0, y1: y0 + h });
+      label.style.opacity = Math.min(1, (tag.facing - 0.35) * 5).toFixed(2);
+      label.style.transform = `translate(${x0}px, ${y0}px)`;
     }
 
     renderer.setRenderTarget(target);

@@ -76,10 +76,12 @@ const LAND = {
     [3.1, 42.5], [3.2, 41.9], [0.8, 40.8], [-0.3, 39.4], [0.2, 38.7], [-0.7, 37.6], [-2.1, 36.7], [-4.4, 36.7],
   ],
   britain: [
-    [-5.7, 50], [1.4, 51.2], [1.7, 52.7], [0, 53.5], [-0.2, 54.2], [-1.6, 55.6], [-2, 57.6], [-3.2, 58.6],
+    [-5.7, 50.05], [-5.1, 49.95], [-4.2, 50.33], [-3.5, 50.2], [-2.5, 50.6], [-1, 50.72], [1.4, 51.2], [1.7, 52.7], [0, 53.5], [-0.2, 54.2], [-1.6, 55.6], [-2, 57.6], [-3.2, 58.6],
     [-5, 58.6], [-6.2, 57.5], [-5.6, 55.4], [-4.8, 54.8], [-3.2, 54], [-3, 53.4], [-4.6, 53.3], [-4.2, 52.3],
-    [-5.2, 51.7], [-3, 51.4],
+    [-5.2, 51.7], [-3, 51.4], [-4.2, 51.2], [-4.6, 50.95], [-5.1, 50.55],
   ],
+  isleOfMan: [[-4.95, 53.95], [-4.45, 54.6], [-3.95, 54.45], [-4.4, 53.85]],   // drawn bigger than life so it shows
+  singapore: [[103.45, 1.0], [104.3, 1.1], [104.25, 1.45], [103.5, 1.5]],   // bigger than life too
   ireland: [[-6, 52.2], [-6.2, 54.3], [-7.4, 55.3], [-10, 54.2], [-10.3, 51.6], [-8, 51.6]],
   iceland: [[-24, 65.5], [-22, 66.4], [-16, 66.5], [-13.5, 65.2], [-14.8, 64.3], [-18.7, 63.4], [-22.7, 63.8]],
   svalbard: [[11, 78.5], [17, 80.2], [27, 80], [22, 77.3], [16.5, 76.5]],
@@ -221,4 +223,40 @@ export function biome(lat, lon, land, height) {
   if (Math.abs(lat) < 8 && (box(lat, lon, [-8, 8, -80, -45]) || box(lat, lon, [-8, 8, 8, 30]) || box(lat, lon, [-8, 8, 95, 150]))) return 'jungle';
   if (Math.abs(lat) < 20 && (box(lat, lon, [-20, 15, -18, 52]) || box(lat, lon, [-20, 20, 70, 90]))) return 'savanna';
   return 'grass';
+}
+
+// Nudges cats apart so none stand closer than `sep` degrees, keeping each on its own landmass (Britain
+// alone has nine breeds). A cat that would step into the sea slides along the coast instead.
+export function spreadOut(places, sep = 1.8) {
+  const v = ([lat, lon]) => [Math.cos(lat * D2R) * Math.sin(lon * D2R), Math.sin(lat * D2R), Math.cos(lat * D2R) * Math.cos(lon * D2R)];
+  const ll = ([x, y, z]) => [Math.asin(Math.max(-1, Math.min(1, y))) / D2R, Math.atan2(x, z) / D2R];
+  const norm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
+  const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) / D2R;
+  const home = places.map(v);
+  const mass = places.map((p) => landAt(...p));
+  const p = home.map((h) => h.slice());
+  for (let it = 0; it < 400; it++) {
+    const push = p.map(() => [0, 0, 0]);
+    for (let i = 0; i < p.length; i++) {
+      for (let j = i + 1; j < p.length; j++) {
+        const a = ang(p[i], p[j]);
+        if (a >= sep) continue;
+        const d = (sep - a) * D2R * 0.25;
+        const dir = norm(p[i].map((x, k) => x - p[j][k]));
+        for (let k = 0; k < 3; k++) { push[i][k] += dir[k] * d; push[j][k] -= dir[k] * d; }
+      }
+    }
+    for (let i = 0; i < p.length; i++) {
+      const n = p[i];
+      const step = n.map((x, k) => push[i][k] + (home[i][k] - x) * 0.01);   // pushed apart, pulled gently home
+      for (const t of [0, 0.6, -0.6, 1.2, -1.2, 1.57, -1.57]) {
+        // the step turned round the cat's up axis by t, so it can follow a coastline
+        const c = Math.cos(t), s = Math.sin(t);
+        const cr = [n[1] * step[2] - n[2] * step[1], n[2] * step[0] - n[0] * step[2], n[0] * step[1] - n[1] * step[0]];
+        const q = norm(n.map((x, k) => x + (step[k] * c + cr[k] * s) * Math.max(0.3, c)));
+        if (!mass[i] || landAt(...ll(q)) === mass[i]) { p[i] = q; break; }
+      }
+    }
+  }
+  return p.map(ll);
 }

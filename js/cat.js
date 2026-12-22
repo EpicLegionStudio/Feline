@@ -79,6 +79,48 @@ function spot(g, L, x, y, r, style, rand, sx = 1) {
   }
 }
 
+// Calico / tortie / bicolour patches: soft-edged blobs of each patch colour. Pixel coordinates; sx
+// stretches horizontally like spot(). keep(x, y) can veto a blob (to keep the face's middle clear).
+function patchBlobs(g, L, rand, n, area, r, sx = 1, keep = () => true) {
+  const cols = L.patches || [];
+  for (let i = 0; i < n * 4 && n > 0; i++) {
+    const x = area[0] + rand() * (area[2] - area[0]), y = area[1] + rand() * (area[3] - area[1]);
+    if (!keep(x, y)) continue;
+    g.fillStyle = cols[i % cols.length];
+    const rr = r * (0.7 + rand() * 0.6);
+    for (let k = 0; k < 4; k++) ell(g, x + (rand() - 0.5) * rr * sx, y + (rand() - 0.5) * rr, rr * 0.75 * sx, rr * 0.7);
+    n--;
+  }
+}
+
+// Ticked (agouti) coat: every hair banded, so the fur looks finely sprinkled with darker grains.
+function speckle(g, w, h, color, density, alpha, rand, size = 1) {
+  g.fillStyle = color;
+  g.globalAlpha = alpha;
+  for (let i = 0; i < w * h * density; i++) g.fillRect(Math.floor(rand() * w), Math.floor(rand() * h), size, size);
+  g.globalAlpha = 1;
+}
+
+// Rex coats: little curls all over, drawn as short arcs a shade darker and lighter than the fur.
+function curls(g, L, w, h, n, r, rand) {
+  const dark = 'rgba(0, 0, 0, 0.2)', light = 'rgba(255, 255, 255, 0.28)';
+  g.lineWidth = Math.max(1, r * 0.45);
+  g.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const x = rand() * w, y = rand() * h, a = rand() * Math.PI * 2;
+    g.strokeStyle = i % 3 ? dark : light;
+    g.beginPath();
+    if (L.curly === 'wire') {
+      // wirehair: a crimped zigzag
+      g.moveTo(x - r, y);
+      g.lineTo(x - r * 0.3, y - r * 0.6);
+      g.lineTo(x + r * 0.3, y);
+      g.lineTo(x + r, y - r * 0.6);
+    } else g.arc(x, y, r, a, a + Math.PI * 1.3);
+    g.stroke();
+  }
+}
+
 const spotStyle = (L) => (L.rosettes === 'filled' ? 'filled' : L.rosettes === 'open' ? 'open' : 'solid');
 const striped = (L) => L.pattern === 'tabby' || L.pattern === 'stripes';
 
@@ -123,6 +165,30 @@ function paintFaceMarkings(g, L, rand, EY) {
     }
   }
 
+  if (L.pattern === 'ticked') {
+    // agouti: no stripes on the body, but a faint "M" on the forehead and a line from each eye
+    stroke(g, [[-0.12, 0.27], [-0.075, 0.35], [0, 0.285], [0.075, 0.35], [0.12, 0.27]], 0.02, m, 0.5 * a);
+    for (const x of [-0.04, 0.04]) stroke(g, [[x, 0.45], [x, 0.38]], 0.018, m, 0.45 * a);
+  }
+
+  if (L.pattern === 'van') {
+    // Turkish Van: white, colour only on top of the head (split by a white blaze) and the tail
+    g.fillStyle = m;
+    for (const s of [-1, 1]) {
+      g.beginPath();
+      g.ellipse(...px(s * 0.24, 0.4), pd(0.2), pd(0.15), s * 0.3, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = L.fur;
+    oval(g, 0, 0.36, 0.055, 0.2);
+  }
+
+  if (L.patches) {
+    // patches on the forehead and round the ears, never over the eyes or muzzle
+    patchBlobs(g, L, rand, 3, [...px(-0.55, 0.55), ...px(0.55, 0.12)], pd(0.13), 1,
+      (x, y) => { const [hx, hy] = [(x / T - 0.5) * 2 * SPAN, (0.5 - y / T) * 2 * SPAN]; return hy > 0.22 || Math.abs(hx) > 0.4; });
+  }
+
   if (L.pattern === 'tabby') {
     const w = 0.024;
     // the tabby "M"
@@ -153,7 +219,7 @@ function paintFaceMarkings(g, L, rand, EY) {
   if (L.pattern === 'spots') {
     const solid = !L.rosettes || L.rosettes === 'filled' || L.rosettes === 'open';
     const fine = !!L.rosettes;                                   // rosette cats have small, neat face spots
-    for (let i = 0; i < (fine ? 46 : 34); i++) {
+    for (let i = 0; i < (L.faceSpots ?? (fine ? 46 : 34)); i++) {
       const x = (rand() - 0.5) * 1.3, y = -0.2 + rand() * 0.68;
       if (Math.abs(x) < 0.34 && y < 0.14) continue;            // keep eyes + muzzle clear
       if (solid) spot(g, L, ...px(x, y), pd(fine ? 0.009 + rand() * 0.008 : 0.012 + rand() * 0.014), 'solid', rand);
@@ -169,7 +235,7 @@ function paintFaceMarkings(g, L, rand, EY) {
 }
 
 // mode: 'open' | 'blink' | 'happy'
-function drawEye(g, L, x, y, s, mode) {
+function drawEye(g, L, x, y, s, mode, color = L.eyes) {
   const shape = L.eyeShape || 'oval';
   const rx = shape === 'round' ? 0.082 : shape === 'almond' ? 0.078 : 0.07;
   const ry = shape === 'round' ? 0.088 : shape === 'almond' ? 0.06 : 0.09;
@@ -186,13 +252,26 @@ function drawEye(g, L, x, y, s, mode) {
     g.beginPath();
     g.ellipse(0, 0, RX, RY, 0, 0, Math.PI * 2);
     g.clip();
-    g.fillStyle = hexA(L.eyes, 0.85);
+    g.fillStyle = hexA(color, 0.85);
     ell(g, 0, RY * 0.75, RX * 0.95, RY * 0.5);
     if (L.slitPupils) {
       g.fillStyle = '#1e130e';
       ell(g, 0, RY * 0.1, RX * 0.28, RY * 0.62);
     }
     g.restore();
+    if (L.eyeliner) {
+      // dark rims, with a "mascara" flick from the outer corner (Burmilla, Egyptian Mau, Abyssinian)
+      g.strokeStyle = L.eyeliner;
+      g.lineWidth = pd(0.016);
+      g.beginPath();
+      g.ellipse(0, 0, RX * 1.05, RY * 1.05, 0, 0, Math.PI * 2);
+      g.stroke();
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(s * RX * 0.95, RY * 0.15);
+      g.quadraticCurveTo(s * RX * 1.3, RY * 0.32, s * RX * 1.55, RY * 0.12);
+      g.stroke();
+    }
     g.fillStyle = '#ffffff';
     ell(g, RX * 0.3, -RY * 0.38, RX * 0.36, RX * 0.36);
     ell(g, -RX * 0.38, RY * 0.36, RX * 0.15, RX * 0.15);
@@ -240,7 +319,27 @@ function faceTexture(L, seed, mode) {
     }
 
     paintFaceMarkings(g, L, rand, EY);
+    if (L.pattern === 'roan') speckle(g, T, T, mix(L.fur, L.roan || '#e8e4e0', 0.7), 0.1, 0.6 * (L.roanAlpha ?? 1), rand);
+    if (L.shade) {
+      const gr = g.createLinearGradient(0, px(0, 0.62)[1], 0, px(0, 0.2)[1]);
+      gr.addColorStop(0, hexA(L.shade, 0.6));
+      gr.addColorStop(1, hexA(L.shade, 0));
+      g.fillStyle = gr;
+      g.fillRect(0, 0, T, T);
+    }
     fadeEdges(g, L.fur);
+    if (L.mask) {
+      // Lykoi: the hairless "werewolf" mask round the eyes, nose and muzzle
+      g.fillStyle = L.mask;
+      for (const s of [-1, 1]) oval(g, s * EX, EY, 0.135, 0.13);
+      oval(g, 0, -0.12, 0.17, 0.13);
+      oval(g, 0, -0.03, 0.1, 0.1);
+    }
+    if (L.spectacles) {
+      // pale rims round the eyes
+      g.fillStyle = L.spectacles;
+      for (const s of [-1, 1]) oval(g, s * EX, EY, 0.105, 0.115);
+    }
 
     if (L.tearMarks) {
       for (const s of [-1, 1]) stroke(g, [[s * 0.16, EY - 0.06], [s * 0.13, -0.13], [s * 0.1, -0.2]], 0.024, L.mark);
@@ -262,7 +361,7 @@ function faceTexture(L, seed, mode) {
     oval(g, -0.34, -0.11, 0.06, 0.035);
     oval(g, 0.34, -0.11, 0.06, 0.035);
 
-    for (const s of [-1, 1]) drawEye(g, L, s * EX, EY, s, mode);
+    for (const s of [-1, 1]) drawEye(g, L, s * EX, EY, s, mode, s > 0 && L.eyes2 ? L.eyes2 : L.eyes);
 
     // nose: small rounded triangle (sits higher on flat faces)
     g.fillStyle = L.nose || '#e58a96';
@@ -296,7 +395,8 @@ function faceTexture(L, seed, mode) {
         for (const dy of [0.015, -0.02]) {
           g.beginPath();
           g.moveTo(...px(s * 0.2, -0.14 + dy * 0.5));
-          g.lineTo(...px(s * 0.3, -0.14 + dy));
+          if (L.curly) g.quadraticCurveTo(...px(s * 0.27, -0.14 + dy + 0.04), ...px(s * 0.31, -0.14 + dy - 0.01));   // crinkly rex whiskers
+          else g.lineTo(...px(s * 0.3, -0.14 + dy));
           g.stroke();
         }
       }
@@ -330,6 +430,21 @@ function headBackTexture(L, seed) {
         spot(g, L, ...px(x, y), pd(style === 'solid' ? 0.018 + rand() * 0.012 : 0.04 + rand() * 0.02), style, rand);
       }
     }
+    if (L.pattern === 'van') {
+      g.fillStyle = m;
+      ell(g, ...px(0, 0.44), pd(0.42), pd(0.24));
+    }
+    if (L.patches) patchBlobs(g, L, rand, 4, [...px(-0.5, 0.5), ...px(0.5, -0.3)], pd(0.16));
+    if (L.pattern === 'ticked') speckle(g, T, T, mix(L.fur, m, 0.6), 0.06, 0.3 * a, rand);
+    if (L.pattern === 'roan') speckle(g, T, T, mix(L.fur, L.roan || '#e8e4e0', 0.7), 0.14, 0.6 * (L.roanAlpha ?? 1), rand);
+    if (L.shade) {
+      const gr = g.createLinearGradient(0, px(0, 0.6)[1], 0, px(0, -0.1)[1]);
+      gr.addColorStop(0, hexA(L.shade, 0.75));
+      gr.addColorStop(1, hexA(L.shade, 0));
+      g.fillStyle = gr;
+      g.fillRect(0, 0, T, T);
+    }
+    if (L.curly) curls(g, L, T, T, 70, pd(0.035), rand);
     fadeEdges(g, L.fur, 0.3, 0.4);   // the back of the head wraps round the sides even sooner
   });
 }
@@ -351,9 +466,43 @@ function bodyTexture(L, seed) {
       g.fillStyle = belly;
       ell(g, W * 0.5, H * 0.52, W * 0.1, H * 0.4);
     };
+    if (L.shade) {
+      // shaded / tipped coats (Burmilla): the colour lies along the back and fades out down the sides
+      for (const u of [0, 1]) {
+        const gr = g.createRadialGradient(u * W, H * 0.3, 1, u * W, H * 0.3, W * 0.46);
+        gr.addColorStop(0, hexA(L.shade, 0.95));
+        gr.addColorStop(1, hexA(L.shade, 0));
+        g.fillStyle = gr;
+        g.fillRect(0, 0, W, H);
+      }
+    }
+    if (L.pattern === 'ticked') {
+      speckle(g, W, H, mix(L.fur, m, 0.5), 0.2, 0.35 * a, rand);
+      speckle(g, W, H, mix(L.fur, '#ffffff', 0.35), 0.1, 0.35, rand);
+      // a darker line along the spine
+      g.fillStyle = hexA(m, 0.45 * a);
+      g.fillRect(0, 0, 3, H);
+      g.fillRect(W - 3, 0, 3, H);
+    }
+    if (L.pattern === 'roan') speckle(g, W, H, mix(L.fur, L.roan || '#e8e4e0', 0.7), 0.22, 0.6 * (L.roanAlpha ?? 1), rand);
+    if (L.patches) patchBlobs(g, L, rand, 7, [0, 0, W, H], 6, SX * 1.4, (x) => !belly || Math.abs(x / W - 0.5) > 0.12);
     if (belly && !L.bellySpots) drawBelly();
 
-    if (striped(L)) {
+    if (striped(L) && L.tabbyStyle === 'classic') {
+      // classic (blotched) tabby: a bullseye swirl on each side and three lines down the spine
+      g.strokeStyle = m;
+      g.fillStyle = m;
+      g.globalAlpha = 0.85 * a;
+      g.lineWidth = 3;
+      for (const u of [0.25, 0.75]) {
+        g.beginPath();
+        g.ellipse(u * W, H * 0.5, W * 0.085, H * 0.3, 0, 0, Math.PI * 2);
+        g.stroke();
+        ell(g, u * W, H * 0.5, W * 0.035, H * 0.12);
+      }
+      for (const x of [1, W - 1, 5, W - 5]) g.fillRect(x - 1, 0, 2, H);
+      g.globalAlpha = 1;
+    } else if (striped(L)) {
       g.fillStyle = m;
       g.globalAlpha = (L.pattern === 'stripes' ? 1 : 0.75) * a;
       const step = L.pattern === 'stripes' ? 0.14 : 0.17;
@@ -384,6 +533,7 @@ function bodyTexture(L, seed) {
       g.globalAlpha = 1;
       for (let i = 0; i < 8; i++) spot(g, L, W * (0.44 + rand() * 0.12), H * (0.2 + rand() * 0.65), 0.9, 'solid', rand, SX);
     }
+    if (L.curly) curls(g, L, W, H, 60, 1.6, rand);
   });
 }
 
@@ -403,6 +553,10 @@ function limbTexture(L, seed) {
       const style = spotStyle(L) === 'solid' ? 'solid' : 'filled';
       for (let i = 0; i < 9; i++) spot(g, L, rand() * w, rand() * h, style === 'solid' ? 1.3 : 1.8, L.rosettes === 'open' ? 'open' : style, rand);
     }
+    if (L.pattern === 'ticked') speckle(g, w, h, mix(L.fur, L.mark, 0.5), 0.2, 0.35 * a, rand);
+    if (L.pattern === 'roan') speckle(g, w, h, mix(L.fur, L.roan || '#e8e4e0', 0.7), 0.22, 0.6 * (L.roanAlpha ?? 1), rand);
+    if (L.patches) patchBlobs(g, L, rand, 2, [0, 0, w, h], 7);
+    if (L.curly) curls(g, L, w, h, 14, 1.6, rand);
   });
 }
 
@@ -535,7 +689,41 @@ function pointedEar(L, s, scale, tilt, dy) {
     return g;
   };
   let shell;
-  if (L.tufts) {
+  const bend = L.earFold ? 1 : L.earCurl ? -1 : 0;
+  let tipC = T;
+  if (bend) {
+    // Scottish Fold: the top of the ear folds forward and down. American Curl: it curls back in an arc.
+    // The ear rises straight for a bit, then bends a little more at each of its rings.
+    const N = 5;
+    const total = (L.earFold ? 2.7 : -2.2) * s;
+    const straight = L.earFold ? 0.12 : 0.25;
+    const axis = new THREE.Vector3().subVectors(O, I).normalize();
+    const baseC = I.clone().add(F).add(O).add(B).multiplyScalar(0.25);
+    const offs = [I, F, O, B].map((v) => v.clone().sub(baseC));
+    const len = 0.4 * scale * (L.earFold ? 1 : 1.2);
+    const rings = [[I, F, O, B]];
+    let c = baseC.clone();
+    for (let i = 1; i <= N; i++) {
+      const t = i / N;
+      const ang = total * Math.max(0, (t - straight) / (1 - straight));
+      c = c.clone().addScaledVector(dir.clone().applyAxisAngle(axis, ang), len / N);
+      if (i < N) rings.push(offs.map((o) => c.clone().add(o.clone().applyAxisAngle(axis, ang).multiplyScalar(1 - t * 0.92))));
+      if (i === 2) tipC = c.clone();
+    }
+    const front = [], back = [];
+    for (let r = 0; r < rings.length; r++) {
+      const a = rings[r], b = rings[r + 1];
+      for (let k = 0; k < 4; k++) {
+        const list = k < 2 ? front : back;           // sides I-F and F-O face forwards
+        const k2 = (k + 1) % 4;
+        if (b) list.push(tri(a[k], a[k2], b[k2]), tri(a[k], b[k2], b[k]));
+        else list.push(tri(a[k], a[k2], c));
+      }
+    }
+    shell = build([...front, ...back]);
+    shell.addGroup(0, front.length * 3, 0);
+    shell.addGroup(front.length * 3, back.length * 3, 1);
+  } else if (L.tufts) {
     // tufted ears: the ear narrows near the top and carries on into a thin point of fur, all one piece
     const k = 0.78;
     const [Ir, Fr, Or, Br] = [I, F, O, B].map((v) => v.clone().lerp(T, k));
@@ -556,10 +744,10 @@ function pointedEar(L, s, scale, tilt, dy) {
   }
   // the pink inside: a diamond on the two front faces, lifted just off them
   const L2 = (a, b, t) => a.clone().lerp(b, t);
-  const q = L2(L2(I, T, 0.22), F, 0.25), q2 = L2(L2(O, T, 0.22), F, 0.25);
-  const r1 = L2(F, T, 0.14), r2 = L2(F, T, 0.72);
+  const q = L2(L2(I, tipC, 0.22), F, 0.25), q2 = L2(L2(O, tipC, 0.22), F, 0.25);
+  const r1 = L2(F, tipC, 0.14), r2 = L2(F, tipC, bend ? 0.9 : 0.72);
   const nF = new THREE.Vector3().subVectors(F, E).normalize().multiplyScalar(0.012);
-  const pink = [tri(q, r1, r2), tri(r1, q2, r2)].map((t) => t.map((v) => v.clone().add(nF)));
+  const pink = bend ? [] : [tri(q, r1, r2), tri(r1, q2, r2)].map((t) => t.map((v) => v.clone().add(nF)));
   return { C, T, dir, shell, inner: build(pink) };
 }
 
@@ -673,13 +861,13 @@ export function buildCat(look, seed = 'cat') {
   }
 
   // ---- tail: a short, nearly straight faceted stick out the back at hip height ----
-  const n = L.shortTail ? 2 : L.longTail ? 6 : 4;
+  const n = L.noTail || L.bobTail ? 0 : L.shortTail ? 2 : L.longTail ? 6 : 4;
   const tr = 0.045 * (L.tailThick || (L.longHair ? 1.35 : 1));
   const segGeo = keep(new THREE.CylinderGeometry(tr * 0.92, tr, 0.12, 6));
   segGeo.translate(0, 0.06, 0);
   const jointGeo = keep(new THREE.SphereGeometry(tr * 0.95, 6, 3));
   const ringM = markM;
-  const tailBaseM = points ? pointM : L.pattern === 'spots' ? limbM : furM;
+  const tailBaseM = L.tailColor ? M({ color: L.tailColor }) : points ? pointM : L.pattern === 'spots' ? limbM : furM;
   const tail = [];
   let parent = new THREE.Group();
   parent.position.set(0, 0.38, -0.14);
@@ -692,8 +880,11 @@ export function buildCat(look, seed = 'cat') {
     const ringed = !points && (striped(L) || L.ringTail || L.legRings)
       && i % 2 === 1 && (!L.ringTail || i >= n - 4);
     const segM = ringed ? ringM : tailBaseM;
-    seg.add(new THREE.Mesh(segGeo, segM));
-    if (i) seg.add(new THREE.Mesh(jointGeo, segM));
+    const puff = L.plume ? 1 + i * 0.16 : 1;          // plumed tails get bushier towards the tip
+    const segMesh = new THREE.Mesh(segGeo, segM);
+    segMesh.scale.set(puff, 1, puff);
+    seg.add(segMesh);
+    if (i) seg.add(new THREE.Mesh(jointGeo, segM)).children.at(-1).scale.setScalar(puff);
     parent.add(seg);
     parent = seg;
     tail.push(seg);
@@ -704,7 +895,15 @@ export function buildCat(look, seed = 'cat') {
     tipColor ? M({ color: tipColor }) : tailBaseM,
   );
   tipBall.position.y = 0.16;
-  parent.add(tipBall);
+  if (L.plume) tipBall.scale.set(1 + n * 0.16, 1.3, 1 + n * 0.16);
+  if (n) parent.add(tipBall);
+  if (L.bobTail) {
+    // a short pom-pom of a tail (Japanese / American Bobtail, Toybob)
+    const pom = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.085, 1)), L.tailColor ? tailBaseM : points ? pointM : furM);
+    pom.position.set(0, 0.37, -(0.19 * build + 0.07));
+    pom.scale.set(1, 0.9, 0.85);
+    cat.add(pom);
+  }
 
   // ---- head ----
   const HEAD_Y = 0.98;                 // the chin sits right on top of the torso
@@ -750,8 +949,10 @@ export function buildCat(look, seed = 'cat') {
   const tuftM = M({ color: L.tuftColor || '#16100c' });
   const ears = [];
   if (!roundEars) {
-    const earFrontM = M({ color: points ? L.mark : L.fur, flatShading: true });
-    const earBackM = L.earBack ? M({ color: L.earBack, flatShading: true }) : earFrontM;
+    // a curled ear shows its pink inside from the front
+    const earFrontM = M({ color: L.earCurl ? mix(L.fur, L.accent, 0.5) : points ? L.mark : L.earColor || L.fur, flatShading: true });
+    const earBackM = L.earBack || L.earCurl ? M({ color: L.earBack || L.fur, flatShading: true }) : earFrontM;
+    if (L.earFold || L.earCurl) earFrontM.side = earBackM.side = THREE.DoubleSide;   // the bent flap shows both sides
     const pinkM = M({ color: L.accent, flatShading: true });
     for (const s of [-1, 1]) {
       const e = pointedEar(L, s, L.earScale, EAR_TILT, EAR_Y - 0.45);
@@ -797,12 +998,12 @@ export function buildCat(look, seed = 'cat') {
   }
 
   // ---- animation ----
-  let blinkIn = 2 + rand() * 3, blinkHold = 0, hopT = -1, twitchIn = 3, twitch = 0;
+  let blinkIn = 2 + rand() * 3, blinkHold = 0, hopT = -1, twitchIn = 3, twitch = 0, lookUp = 0;
 
   function update(t, dt) {
     body.scale.y = 1 + Math.sin(t * 2.2) * 0.02;
     head.rotation.z = Math.sin(t * 0.9) * 0.08;
-    head.rotation.x = Math.sin(t * 0.7) * 0.04;
+    head.rotation.x = Math.sin(t * 0.7) * 0.04 - lookUp;     // negative tips the face up
     head.position.y = HEAD_Y + Math.abs(Math.sin(t * 1.6)) * 0.02;
     tail.forEach((s, i) => { s.rotation.z = Math.sin(t * 1.7 - i * 0.55) * 0.12; });
     arms.forEach((a, i) => { a.rotation.x = -0.1 + Math.sin(t * 1.6 + i * Math.PI) * 0.06; });
@@ -838,6 +1039,7 @@ export function buildCat(look, seed = 'cat') {
     size: L.size,
     update,
     hop() { if (hopT < 0) hopT = 0; },
+    setLook(v) { lookUp = v; },
     dispose() { trash.forEach((x) => x.dispose()); },
   };
 }

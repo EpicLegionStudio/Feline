@@ -16,14 +16,21 @@ let cats = [];
 let query = '';
 let current = null;
 
+// the loading screen (js/loader.js); if that never ran, just take its cover away at the end
+const loading = (p, next) => window.felineProgress?.(p, next);
+const loaded = () => (window.felineLoaded ? window.felineLoaded() : document.getElementById('loader')?.remove());
+loading(34, 40);   // Three.js and the code have arrived
+
 try {
   const res = await fetch('data/cats.json');
   if (!res.ok) throw new Error(res.statusText);
   cats = await res.json();
 } catch (err) {
   listEl.innerHTML = '<li class="empty">Could not load data/cats.json. Open the site through a local server (see README).</li>';
+  loaded();
   throw err;
 }
+loading(42, 48);
 
 // ---- coat colours: each breed lists its colours; the one you pick is remembered on this device ----
 const STORE = 'feline-colours';
@@ -53,11 +60,19 @@ function pickColour(c, i) {
   renderList();
 }
 
-const world = createWorld($('#scene'), cats.map((c) => ({ ...c, look: lookOf(c) })), {
-  labels: $('#labels'),
-  onPick: (id) => { location.hash = `#/cat/${id}`; },
-  onBack: () => { location.hash = '#/'; },
-});
+let world;
+try {
+  world = await createWorld($('#scene'), cats.map((c) => ({ ...c, look: lookOf(c) })), {
+    labels: $('#labels'),
+    onPick: (id) => { location.hash = `#/cat/${id}`; },
+    onBack: () => { location.hash = '#/'; },
+    onProgress: loading,
+    onReady: loaded,
+  });
+} catch (err) {
+  loaded();   // no WebGL, say: at least show the library
+  throw err;
+}
 
 const visible = () => cats.filter((c) => c.name.toLowerCase().includes(query));
 

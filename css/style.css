@@ -218,3 +218,50 @@ h2 { font: 13px var(--pixel); margin: 0; color: var(--gold); }
 .colour:hover, .colour:focus-visible { box-shadow: 0 0 0 2px var(--gold); outline: none; }
 .colour.on { box-shadow: 0 0 0 3px var(--gold); }
 .colours .note { margin: 6px 0 0; font-size: 18px; }
+
+/* ---------- loading screen ---------- */
+.loader {
+  --px: 4px;                         /* size of one pixel of the little Earth */
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  background: radial-gradient(circle at 50% 45%, #f3d898 0%, #e6c283 70%, #d9b071 100%);
+  color: #6b3d22;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+.loader.done { opacity: 0; visibility: hidden; }
+.globe {
+  width: calc(var(--px) * var(--fw, 52));
+  height: calc(var(--px) * var(--fw, 52));
+  overflow: hidden;
+}
+.globe canvas {
+  display: block;
+  width: calc(var(--px) * var(--fw, 52) * var(--frames, 40));
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+.loader.ready .globe canvas { opacity: 1; animation: globe-turn 4s steps(var(--frames, 40)) infinite; }
+@keyframes globe-turn { to { transform: translateX(-100%); } }
+.load-bar {
+  width: 260px;
+  height: 22px;
+  padding: 3px;
+  background: #f8e8c2;
+  border: 3px solid #6b3d22;
+  box-shadow: 0 0 0 3px #3a2014, 5px 5px 0 3px rgba(90, 50, 25, 0.35);
+}
+.load-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #c8402e 0 10px, #a8321f 10px 12px);
+}
+.load-num { margin: 0; font: 18px var(--pixel); letter-spacing: 1px; }
+@media (max-width: 520px) { .loader { --px: 3px; } .load-bar { width: 200px; } }

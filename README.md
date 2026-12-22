@@ -38,11 +38,12 @@ The site goes live at `https://<your-username>.github.io/feline/`.
 index.html        page shell + import map for Three.js
 css/style.css     cozy pixel UI (panels, list, info card)
 data/cats.json    the cat database: add cats here
+js/loader.js      loading screen: a turning pixel Earth with cats, progress bar and percentage
 js/app.js         loads the data, library list, search, info card, #/ (planet) and #/cat/<id> links
 js/world.js       renderer, low-res + dither post effect, spin / zoom / fly-to-cat camera, name tags, picking
 js/planet.js      the tiny planet: raised land, sea, trees, clouds
 js/geo.js         simplified continent outlines, mountains and climate zones
-js/space.js       stars, sun and moon
+js/space.js       stars, the sun (circles the sky once a "year") and the moon (orbits the planet)
 js/cat.js         builds a cute low-poly cat from a "look": faceted head, drawn face, small body + idle animation
 js/ps1.js         shared retro helpers (vertex snapping, pixel textures, seeded random)
 ```

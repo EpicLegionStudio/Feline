@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { snap } from './ps1.js';
 import { buildCat } from './cat.js';
 import { buildPlanet, dirFromLatLon } from './planet.js';
-import { buildSpace, LIGHT_DIR } from './space.js';
+import { buildSpace } from './space.js';
 import { spreadOut } from './geo.js';
 
 const POST_VERT = /* glsl */ `
@@ -39,7 +39,10 @@ const D2R = Math.PI / 180;
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-export function createWorld(canvas, cats, { onPick, onBack, labels }) {
+// Builds in steps, pausing between them so the loading screen can show how far it has got.
+const breathe = () => new Promise((done) => { requestAnimationFrame(() => setTimeout(done)); setTimeout(done, 100); });
+
+export async function createWorld(canvas, cats, { onPick, onBack, labels, onProgress = () => {}, onReady = () => {} }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
   renderer.setPixelRatio(1);
 
@@ -50,7 +53,7 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
 
   const space = buildSpace(scene);
   const sunLight = new THREE.DirectionalLight('#fff1d8', 2.4);
-  sunLight.position.copy(LIGHT_DIR);
+  sunLight.position.copy(space.update(0));
   scene.add(sunLight);
   scene.add(new THREE.AmbientLight('#8a96d0', 0.7));
   const fill = new THREE.DirectionalLight('#ffe8cc', 0.7);   // moves with the camera so faces stay readable
@@ -63,13 +66,17 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
   // where each cat stands: its breed's home, nudged apart from neighbours (but never off its landmass)
   const spots = spreadOut(cats.map((c) => c.place), SPACING);
   const homes = spots.map(([lat, lon]) => dirFromLatLon(lat, lon));
+  onProgress(48, 72);
+  await breathe();
   const ground = buildPlanet(homes);
   ground.group.scale.setScalar(R);
   planet.add(ground.group);
 
   // ---- the cats, standing on their home spots, facing south ----
   const up = new THREE.Vector3(0, 1, 0);
-  const placed = cats.map((c, i) => {
+  onProgress(72, 76);
+  await breathe();
+  const placeCat = (c, i) => {
     const n = homes[i];
     const r = ground.groundAt(n) * R;
     const north = up.clone().addScaledVector(n, -n.dot(up)).normalize();
@@ -88,7 +95,15 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
     label.addEventListener('click', () => onPick(c.id));
     labels.append(label);
     return { id: c.id, lat: spots[i][0], lon: spots[i][1], r, holder, model, label, offset: i * 1.37 };
-  });
+  };
+  const placed = [];
+  for (const [i, c] of cats.entries()) {
+    placed.push(placeCat(c, i));
+    if (i % 6 === 5 || i === cats.length - 1) {
+      onProgress(72 + (22 * (i + 1)) / cats.length, 76 + (22 * (i + 1)) / cats.length);
+      await breathe();
+    }
+  }
 
   // ---- camera state ----
   const DIST = [5.8, 21];                                  // planet view zoom range
@@ -244,6 +259,7 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
   resize();
 
   // ---- frame loop ----
+  let ready = onReady;
   const clock = new THREE.Clock();
   const tmp = new THREE.Vector3(), toCam = new THREE.Vector3(), n = new THREE.Vector3(), look = new THREE.Vector3();
   renderer.setAnimationLoop(() => {
@@ -287,7 +303,7 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
     camera.updateMatrixWorld();
 
     ground.update(dt);
-    space.update(t);
+    sunLight.position.copy(space.update(t));
     // in a close-up, neighbours stay in the background but any that would block the view are hidden
     const focusD = focused ? focused.holder.getWorldPosition(tmp).distanceTo(camera.position) : 0;
     // from the planet view, cats round the far side are skipped (not drawn, not animated)
@@ -346,6 +362,7 @@ export function createWorld(canvas, cats, { onPick, onBack, labels }) {
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);
     renderer.render(postScene, postCam);
+    if (ready) { ready(); ready = null; }      // the first frame is on screen
   });
 
   // ?debug in the URL lets screenshot scripts set the view directly

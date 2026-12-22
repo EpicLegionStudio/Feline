@@ -2,10 +2,16 @@
 import * as THREE from 'three';
 import { mat, rng, canvasTex } from './ps1.js';
 
-// The sun hangs in the sky top right, behind the planet. The light itself comes from a bit in front of
-// it, so the side of the planet you look at is always sunny.
-export const SUN_DIR = new THREE.Vector3(0.42, 0.22, -0.88).normalize();
-export const LIGHT_DIR = new THREE.Vector3(0.55, 0.45, 0.7).normalize();
+// Seen from the planet, its year is the sun going once round the sky, and the moon orbits the planet
+// with one face always turned to it. Times are squeezed (a day ~70 s, a month 90 s, a year 10 min) and
+// count the same way the planet spins: anticlockwise seen from the north.
+export const SUN_DIR = new THREE.Vector3(0.42, 0.22, -0.88).normalize();   // where the sun starts
+const YEAR = 600, MONTH = 90;
+const MOON_R = 26;                                                          // further out than the camera ever goes
+const MOON_AXIS = new THREE.Vector3(0.3, 1, 0.5).normalize();               // tipped so it passes over the planet
+// the light comes from the sun's side but leans towards you, so the side you look at stays sunny
+const FRONT = new THREE.Vector3(0.3, 0.32, 1.23);
+const Y = new THREE.Vector3(0, 1, 0);
 
 function glowTexture(color) {
   return canvasTex(64, 64, (g) => {
@@ -58,13 +64,21 @@ export function buildSpace(scene) {
   }
   moonGeo.setAttribute('color', new THREE.BufferAttribute(mc, 3));
   const moon = new THREE.Mesh(moonGeo, mat({ vertexColors: true, emissive: '#2a2a33' }));
-  moon.position.set(15, -7, -20);
   scene.add(moon);
+  const mu = new THREE.Vector3(1, 0, 0).cross(MOON_AXIS).normalize();   // the moon's orbit plane
+  const mw = new THREE.Vector3().crossVectors(MOON_AXIS, mu);
+  const MOON_START = 2.35;   // starts rising at the right, then crosses behind the planet to the upper left
 
+  const sunDir = new THREE.Vector3(), light = new THREE.Vector3(), origin = new THREE.Vector3();
   return {
+    // moves the sun and moon to time t (seconds) and returns where the light should come from
     update(t) {
-      moon.rotation.y = t * 0.05;
-      moon.position.y = -7 + Math.sin(t * 0.2) * 0.6;
+      sunDir.copy(SUN_DIR).applyAxisAngle(Y, (t / YEAR) * Math.PI * 2);
+      sun.position.copy(sunDir).multiplyScalar(260);
+      const a = MOON_START + (t / MONTH) * Math.PI * 2;
+      moon.position.copy(mu).multiplyScalar(Math.cos(a) * MOON_R).addScaledVector(mw, Math.sin(a) * MOON_R);
+      moon.lookAt(origin);                       // tidally locked, like ours
+      return light.copy(sunDir).multiplyScalar(0.6).add(FRONT).normalize();
     },
   };
 }

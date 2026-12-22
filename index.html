@@ -22,6 +22,12 @@
   </script>
 </head>
 <body>
+  <div id="loader" class="loader" role="progressbar" aria-label="Loading Feline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="globe"><canvas></canvas></div>
+    <div class="load-bar"><span></span></div>
+    <p class="load-num">0%</p>
+  </div>
+
   <canvas id="scene" aria-label="A tiny 3D planet in space, with each cat breed standing where it comes from"></canvas>
   <div id="labels" aria-label="Cats on the planet"></div>
 
@@ -43,6 +49,7 @@
   <p class="hint">drag to spin the planet · scroll to zoom · click a cat</p>
 
   <noscript><p class="hint">Feline needs JavaScript to show its cats.</p></noscript>
+  <script type="module" src="js/loader.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

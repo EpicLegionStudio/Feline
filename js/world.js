@@ -1,0 +1,316 @@
+// The 3D world: a tiny planet in space with every cat standing where its breed comes from.
+// Drag spins the planet; clicking a cat flies the camera down to it. Everything is drawn into a
+// small render target, then colour-quantised with ordered dithering and scaled up with hard pixels.
+import * as THREE from 'three';
+import { snap } from './ps1.js';
+import { buildCat } from './cat.js';
+import { buildPlanet, dirFromLatLon } from './planet.js';
+import { buildSpace, LIGHT_DIR } from './space.js';
+
+const POST_VERT = /* glsl */ `
+varying vec2 vUv;
+void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+
+const POST_FRAG = /* glsl */ `
+uniform sampler2D tDiffuse;
+varying vec2 vUv;
+float bayer(vec2 p) {
+  int i = int(mod(p.x, 4.0)) + int(mod(p.y, 4.0)) * 4;
+  float m[16] = float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
+  return m[i] / 16.0;
+}
+void main() {
+  vec3 c = texture2D(tDiffuse, vUv).rgb;
+  c = pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));      // linear -> roughly sRGB
+  const float levels = 40.0;                          // fewer = crunchier colours
+  c += (bayer(gl_FragCoord.xy) - 0.5) / levels;
+  c = floor(c * levels + 0.5) / levels;
+  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`;
+
+const R = 5;                 // planet radius
+const CAT_SCALE = 0.42;      // cats are big next to the planet, tiny-planet style
+const FOCUS_ELEV = 78 * Math.PI / 180;   // where a focused cat ends up: near the top, leaning towards you
+const TILT_LIMIT = 1.1;      // how far the poles can be tipped towards you while spinning
+const D2R = Math.PI / 180;
+
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+export function createWorld(canvas, cats, { onPick, labels }) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+  renderer.setPixelRatio(1);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#050505');
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 1000);
+  scene.add(camera);
+
+  const space = buildSpace(scene);
+  const sunLight = new THREE.DirectionalLight('#fff1d8', 2.4);
+  sunLight.position.copy(LIGHT_DIR);
+  scene.add(sunLight);
+  scene.add(new THREE.AmbientLight('#8a96d0', 0.7));
+  const fill = new THREE.DirectionalLight('#ffe8cc', 0.7);   // moves with the camera so faces stay readable
+  fill.position.set(0.3, 0.4, 1);
+  camera.add(fill);
+
+  // ---- the planet, spun by `spin` (round its own axis) and `tilt` (poles towards / away from you) ----
+  const planet = new THREE.Group();
+  scene.add(planet);
+  const homes = cats.map((c) => dirFromLatLon(c.place[0], c.place[1]));
+  const ground = buildPlanet(homes);
+  ground.group.scale.setScalar(R);
+  planet.add(ground.group);
+
+  // ---- the cats, standing on their home spots, facing south ----
+  const up = new THREE.Vector3(0, 1, 0);
+  const placed = cats.map((c, i) => {
+    const n = homes[i];
+    const r = ground.groundAt(n) * R;
+    const north = up.clone().addScaledVector(n, -n.dot(up)).normalize();
+    const front = north.clone().negate();
+    const right = new THREE.Vector3().crossVectors(n, front);
+    const holder = new THREE.Group();
+    holder.position.copy(n).multiplyScalar(r);
+    holder.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, n, front));
+    const model = buildCat(c.look, c.id);
+    model.group.scale.setScalar(CAT_SCALE * model.size);
+    holder.add(model.group);
+    planet.add(holder);
+    const label = document.createElement('button');
+    label.className = 'cat-label';
+    label.textContent = c.name;
+    label.addEventListener('click', () => onPick(c.id));
+    labels.append(label);
+    return { id: c.id, lat: c.place[0], lon: c.place[1], r, holder, model, label, offset: i * 1.37 };
+  });
+
+  // ---- camera state ----
+  let spin = -15 * D2R, tilt = 0.55, dist = 17;        // planet view
+  const NEAR = CAT_SCALE * 5;                            // default close-up distance
+  let fYaw = 0, fPitch = 0.28, fDist = NEAR;            // close-up view round a cat
+  let focused = null;
+  let blend = 0;            // 0 = planet view, 1 = close-up
+  let tween = null;         // { from: {spin, tilt, blend}, to: {...}, t }
+  let idle = 0;
+
+  const planetPose = () => ({ pos: new THREE.Vector3(0, 0, dist), look: new THREE.Vector3() });
+  function focusPose() {
+    const r = focused.r;
+    const n = new THREE.Vector3(0, Math.sin(FOCUS_ELEV), Math.cos(FOCUS_ELEV));
+    const p = n.clone().multiplyScalar(r);
+    const front = new THREE.Vector3(0, -Math.cos(FOCUS_ELEV), Math.sin(FOCUS_ELEV)).applyAxisAngle(n, fYaw);
+    const look = p.clone().addScaledVector(n, CAT_SCALE * 0.87 * focused.model.size);
+    const pos = look.clone().addScaledVector(n, Math.sin(fPitch) * fDist).addScaledVector(front, Math.cos(fPitch) * fDist);
+    return { pos, look };
+  }
+  const focusSpinTilt = (c) => ({ spin: wrap(-c.lon * D2R), tilt: c.lat * D2R - FOCUS_ELEV });
+
+  function focus(id) {
+    const c = placed.find((x) => x.id === id);
+    if (!c) return;
+    if (focused && focused !== c && blend > 0.5) {
+      // hop between cats through the planet view so the trip reads as travel
+      tween = { from: { spin, tilt, blend }, to: { ...focusSpinTilt(c), blend: 1 }, t: 0, via: true, next: c };
+    } else {
+      focused = c;
+      tween = { from: { spin, tilt, blend }, to: { ...focusSpinTilt(c), blend: 1 }, t: 0 };
+    }
+    fYaw = 0; fPitch = 0.28; fDist = NEAR;
+  }
+  function unfocus() {
+    if (!focused) return;
+    tween = { from: { spin, tilt, blend }, to: { spin, tilt: THREE.MathUtils.clamp(tilt, -TILT_LIMIT, TILT_LIMIT), blend: 0 }, t: 0, release: true };
+  }
+
+  // ---- input: drag to spin (or to look round the focused cat), wheel / pinch to zoom, click to pick ----
+  const pointers = new Map();
+  let downAt = null, moved = 0, pinch = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pointers.size === 1) { downAt = [e.clientX, e.clientY]; moved = 0; }
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const last = pointers.get(e.pointerId);
+    if (!last) return;
+    const dx = e.clientX - last[0], dy = e.clientY - last[1];
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch) zoom((pinch - d) * 3);
+      pinch = d;
+      moved = 99;
+      return;
+    }
+    moved += Math.abs(dx) + Math.abs(dy);
+    idle = 0;
+    if (tween) return;
+    const k = 4 / canvas.clientHeight;
+    if (focused) {
+      fYaw -= dx * k;
+      fPitch = THREE.MathUtils.clamp(fPitch + dy * k * 0.6, 0.05, 1.2);
+    } else {
+      spin += dx * k * (dist / 17);
+      tilt = THREE.MathUtils.clamp(tilt + dy * k * (dist / 17), -TILT_LIMIT, TILT_LIMIT);
+    }
+  });
+  const release = (e) => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = 0;
+    if (pointers.size === 0 && downAt && moved < 6) pick(e);
+    if (pointers.size === 0) downAt = null;
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); downAt = null; });
+  function zoom(delta) {
+    idle = 0;
+    if (focused) fDist = THREE.MathUtils.clamp(fDist * Math.exp(delta * 0.0012), NEAR * 0.5, NEAR * 2);
+    else dist = THREE.MathUtils.clamp(dist * Math.exp(delta * 0.0012), 8.5, 26);
+  }
+  canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY); }, { passive: false });
+
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  function pick(e) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(placed.map((c) => c.holder), true)[0];
+    if (!hit) return;
+    const c = placed.find((x) => { let o = hit.object; while (o && o !== x.holder) o = o.parent; return o === x.holder; });
+    if (!c) return;
+    if (c === focused && blend > 0.99) c.model.hop();
+    else onPick(c.id);
+  }
+
+  // ---- render target + post effect ----
+  const target = new THREE.WebGLRenderTarget(1, 1, {
+    type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
+  });
+  const postScene = new THREE.Scene();
+  const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: { tDiffuse: { value: target.texture } }, vertexShader: POST_VERT, fragmentShader: POST_FRAG,
+    depthTest: false, depthWrite: false,
+  }));
+  quad.frustumCulled = false;
+  postScene.add(quad);
+
+  function resize() {
+    const w = canvas.clientWidth || innerWidth;
+    const h = canvas.clientHeight || innerHeight;
+    const px = Math.max(2, Math.round(w / 720));   // ~720 render pixels across
+    const lw = Math.max(1, Math.floor(w / px));
+    const lh = Math.max(1, Math.floor(h / px));
+    renderer.setSize(lw, lh, false);
+    target.setSize(lw, lh);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    snap.value.set(lw / 2, lh / 2);
+  }
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+
+  // ---- frame loop ----
+  const clock = new THREE.Clock();
+  const tmp = new THREE.Vector3(), toCam = new THREE.Vector3(), n = new THREE.Vector3();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+    idle += dt;
+
+    if (tween) {
+      tween.t = Math.min(1, tween.t + dt / (tween.via ? 2.2 : 1.5));
+      const e = ease(tween.t);
+      // a trip between two cats lifts off to the planet view half-way, then comes back down
+      const b = tween.via ? Math.abs(1 - 2 * e) : THREE.MathUtils.lerp(tween.from.blend, tween.to.blend, e);
+      if (tween.via && e >= 0.5 && tween.next) { focused = tween.next; tween.next = null; }
+      spin = tween.from.spin + wrap(tween.to.spin - tween.from.spin) * e;
+      tilt = THREE.MathUtils.lerp(tween.from.tilt, tween.to.tilt, e);
+      blend = b;
+      if (tween.t >= 1) {
+        if (tween.release) focused = null;
+        tween = null;
+      }
+    } else if (!focused && idle > 5) {
+      spin += dt * 0.035;                                   // the planet turns slowly by itself
+    }
+    planet.rotation.set(tilt, spin, 0);
+
+    const a = planetPose();
+    if (focused && blend > 0) {
+      const f = focusPose();
+      camera.position.lerpVectors(a.pos, f.pos, blend);
+      tmp.lerpVectors(a.look, f.look, blend);
+    } else {
+      camera.position.copy(a.pos);
+      tmp.copy(a.look);
+    }
+    camera.lookAt(tmp);
+    camera.updateMatrixWorld();
+
+    ground.update(dt);
+    space.update(t);
+    for (const c of placed) {
+      c.model.update(t + c.offset, dt);
+      c.holder.visible = c === focused || blend < 0.5 || c.holder.getWorldPosition(tmp).distanceTo(camera.position) > NEAR * 1.6;
+    }
+    for (const cloud of ground.clouds.children) {
+      cloud.visible = blend < 0.5 || cloud.getWorldPosition(tmp).distanceTo(camera.position) > NEAR * 2.4;
+    }
+
+    // name tags over the cats you can see from the planet view
+    const showTags = blend < 0.15;
+    const rect = canvas.getBoundingClientRect();
+    const tags = [];
+    for (const c of placed) {
+      c.holder.getWorldPosition(tmp);
+      n.copy(tmp).normalize();
+      toCam.subVectors(camera.position, tmp).normalize();
+      const facing = n.dot(toCam);
+      if (!showTags || facing < 0.35) { c.label.hidden = true; continue; }
+      tmp.addScaledVector(n, 2.0 * CAT_SCALE * c.model.size).project(camera);
+      c.label.hidden = false;
+      c.label.style.opacity = Math.min(1, (facing - 0.35) * 5).toFixed(2);
+      tags.push({ c, x: (tmp.x * 0.5 + 0.5) * rect.width, y: (-tmp.y * 0.5 + 0.5) * rect.height });
+    }
+    tags.sort((a, b) => b.y - a.y);
+    const taken = [];
+    for (const tag of tags) {
+      const w = tag.c.label.offsetWidth, h = tag.c.label.offsetHeight;
+      let x0 = tag.x - w / 2, y1 = tag.y;
+      for (let k = 0; k < 6; k++) {
+        const clash = taken.find((r) => x0 < r.x1 + 2 && x0 + w > r.x0 - 2 && y1 - h < r.y1 + 2 && y1 > r.y0 - 2);
+        if (!clash) break;
+        y1 = clash.y0 - 3;
+      }
+      taken.push({ x0, x1: x0 + w, y0: y1 - h, y1 });
+      tag.c.label.style.transform = `translate(${x0}px, ${y1 - h}px)`;
+    }
+
+    renderer.setRenderTarget(target);
+    renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    renderer.render(postScene, postCam);
+  });
+
+  // ?debug in the URL lets screenshot scripts set the view directly
+  if (new URLSearchParams(location.search).has('debug')) {
+    window.__feline = {
+      camera,
+      view(s, ti, d) { spin = s; tilt = ti; dist = d; idle = -1e9; },
+      orbit(yaw, pitch, d) { fYaw = yaw; fPitch = pitch; if (d) fDist = d; },
+      get busy() { return !!tween; },
+    };
+  }
+
+  return {
+    focus,
+    unfocus,
+    hop: () => focused && focused.model.hop(),
+  };
+}

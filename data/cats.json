@@ -1,0 +1,111 @@
+[
+  {
+    "id": "domestic-shorthair",
+    "place": [35.5, 40],
+    "name": "Domestic Shorthair",
+    "origin": "Worldwide",
+    "placeNote": "On the planet it stands in the Near East, where wildcats first moved in with farmers about 10,000 years ago.",
+    "lifespan": "12–18 years",
+    "weight": "3.5–6.5 kg (8–14 lb)",
+    "temperament": ["Adaptable", "Friendly", "Independent"],
+    "about": "Not a formal breed but the everyday mixed-ancestry cat that makes up most of the world's pet cats. They come in every colour and pattern, and their personalities vary as much as their coats. Usually hardy, healthy and easygoing.",
+    "funFact": "Orange tabbies are mostly male, because the orange colour gene sits on the X chromosome.",
+    "look": { "fur": "#e0a15e", "mark": "#a85f2a", "pattern": "tabby", "eyes": "#9cbf3a", "muzzle": "#f6e7cf" }
+  },
+  {
+    "id": "siamese",
+    "place": [15.5, 101],
+    "name": "Siamese",
+    "origin": "Thailand (Siam)",
+    "lifespan": "15–20 years",
+    "weight": "3–5 kg (6–11 lb)",
+    "temperament": ["Vocal", "Social", "Clever"],
+    "about": "Slender and elegant, with a pale coat, dark 'points' on the face, ears, paws and tail, and bright blue almond eyes. Siamese are famously talkative and bond strongly with their people. They don't like being left alone for long.",
+    "funFact": "Their points come from a temperature-sensitive gene: pigment only develops on the cooler parts of the body.",
+    "look": { "fur": "#efe3cf", "mark": "#3e2a20", "pattern": "points", "eyes": "#4f9ef0", "eyeShape": "almond", "accent": "#d98c8c", "nose": "#4a3228", "earScale": 1.15, "earSet": [0.32, 0.45, 0.6], "wedge": 0.6, "slim": true }
+  },
+  {
+    "id": "maine-coon",
+    "place": [45.3, -69.2],
+    "name": "Maine Coon",
+    "origin": "United States (Maine)",
+    "lifespan": "12–15 years",
+    "weight": "4–8 kg (9–18 lb)",
+    "temperament": ["Gentle", "Playful", "Sociable"],
+    "about": "The 'gentle giant' of house cats. They have a shaggy, water-resistant coat, tufted ears, snowshoe paws and a huge bushy tail, all built for harsh New England winters. They're friendly and dog-like, and often chirp instead of meowing.",
+    "funFact": "The Maine Coon is the official state cat of Maine.",
+    "look": { "fur": "#8d6c4c", "mark": "#3a271a", "pattern": "tabby", "eyes": "#d4a62a", "muzzle": "#e9dcc6", "longHair": true, "ruff": "#a8896a", "cheekFluff": true, "tufts": true, "tuftLen": 0.12, "tuftColor": "#6e5238", "earScale": 1.15, "longTail": true, "tailThick": 1.7, "size": 1.12 }
+  },
+  {
+    "id": "persian",
+    "place": [32.5, 53.7],
+    "name": "Persian",
+    "origin": "Iran (Persia)",
+    "lifespan": "12–17 years",
+    "weight": "3–5.5 kg (7–12 lb)",
+    "temperament": ["Calm", "Affectionate", "Quiet"],
+    "about": "Known for a long, luxurious coat, a round face and a short muzzle. Persians are relaxed lap cats that prefer a calm home to climbing the curtains. Their coat needs daily brushing to stay tangle-free.",
+    "funFact": "Persians are one of the oldest known breeds and were brought to Europe in the 1600s.",
+    "look": { "fur": "#f5f2ec", "pattern": "solid", "eyes": "#e0802a", "eyeShape": "round", "accent": "#f0b0b8", "nose": "#f08a9c", "longHair": true, "flatFace": true, "round": true, "earShape": "round", "earScale": 0.62, "earSet": [0.37, 0.41, 0.75], "tailThick": 1.8 }
+  },
+  {
+    "id": "bengal",
+    "place": [39.5, -121.8],
+    "name": "Bengal",
+    "origin": "United States",
+    "lifespan": "12–16 years",
+    "weight": "3.5–7 kg (8–15 lb)",
+    "temperament": ["Energetic", "Curious", "Athletic"],
+    "about": "Bred from domestic cats crossed with the wild Asian leopard cat, Bengals have a glittery, spotted or rosetted coat that looks like a tiny leopard's. They're very active and need lots of play and climbing space.",
+    "funFact": "Many Bengals love water and will happily paw at a running tap.",
+    "look": { "fur": "#e0a556", "mark": "#3a2414", "pattern": "spots", "rosettes": "filled", "faceStripes": true, "eyes": "#8fbf3a", "muzzle": "#f3e2c2", "tailTip": "#2a1a10" }
+  },
+  {
+    "id": "sphynx",
+    "place": [43.7, -79.4],
+    "name": "Sphynx",
+    "origin": "Canada (Toronto, 1966)",
+    "lifespan": "9–15 years",
+    "weight": "3–5 kg (6–12 lb)",
+    "temperament": ["Affectionate", "Energetic", "Attention-loving"],
+    "about": "The hairless cat, the result of a natural genetic mutation. Sphynx cats feel warm and suede-like, love cuddling up for heat, and are big show-offs. With no fur to soak up skin oils, they need regular baths.",
+    "funFact": "They aren't truly bald: most have a fine peach-fuzz you can feel when you stroke them.",
+    "look": { "fur": "#ebc0ac", "pattern": "solid", "eyes": "#7cc4a0", "eyeShape": "almond", "accent": "#f09a9a", "nose": "#d98a8a", "earScale": 1.35, "earSet": [0.35, 0.43, 0.72], "wrinkles": true, "whiskers": false, "slim": true, "tailThick": 0.65, "wedge": 0.35 }
+  },
+  {
+    "id": "ragdoll",
+    "place": [33.9, -117.4],
+    "name": "Ragdoll",
+    "origin": "United States (California, 1960s)",
+    "lifespan": "12–17 years",
+    "weight": "4.5–9 kg (10–20 lb)",
+    "temperament": ["Docile", "Gentle", "Affectionate"],
+    "about": "A large, semi-longhaired colourpoint cat with striking blue eyes. Ragdolls are famously relaxed and often follow their people from room to room. They're a great fit for calm, indoor family life.",
+    "funFact": "The name comes from their habit of going limp like a rag doll when picked up.",
+    "look": { "fur": "#f2ece2", "mark": "#6e5546", "pattern": "points", "blaze": "#fbf8f2", "mittens": "#fbf8f2", "eyes": "#4f8fe8", "eyeShape": "round", "longHair": true, "ruff": "#faf6ee", "tailThick": 1.7 }
+  },
+  {
+    "id": "british-shorthair",
+    "place": [52.5, -1.5],
+    "name": "British Shorthair",
+    "origin": "United Kingdom",
+    "lifespan": "12–20 years",
+    "weight": "4–8 kg (9–18 lb)",
+    "temperament": ["Calm", "Loyal", "Easygoing"],
+    "about": "A sturdy, round-faced cat with a dense, plush coat, most famous in 'British Blue' grey with copper eyes. They're affectionate without being clingy and happy to watch the world go by.",
+    "funFact": "Their coat is so dense it's often compared to a plush teddy bear.",
+    "look": { "fur": "#8b949e", "pattern": "solid", "eyes": "#e88a1c", "eyeShape": "round", "nose": "#6c6870", "accent": "#d9a0a8", "round": true, "stocky": true, "earShape": "round", "earScale": 0.9, "tailThick": 1.45, "shortTail": false }
+  },
+  {
+    "id": "russian-blue",
+    "place": [63.8, 41.5],
+    "name": "Russian Blue",
+    "origin": "Russia (Arkhangelsk)",
+    "lifespan": "15–20 years",
+    "weight": "3–5.5 kg (7–12 lb)",
+    "temperament": ["Gentle", "Reserved", "Loyal"],
+    "about": "A graceful cat with a shimmering, silver-tipped blue-grey double coat and vivid green eyes. Russian Blues can be shy with strangers but are deeply devoted to their family, and they like a predictable routine.",
+    "funFact": "Their eyes are often yellow in kittenhood and turn vivid green as they grow up.",
+    "look": { "fur": "#7c8996", "pattern": "solid", "eyes": "#3fcf5a", "accent": "#c8a8b0", "nose": "#5e6470", "slim": true, "earScale": 1.05, "earSet": [0.32, 0.48, 0.36], "wedge": 0.25 }
+  }
+]

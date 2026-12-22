@@ -1,131 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiny's Website</title>
-    <link rel="icon" type="image/png" href="images/logo.png">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mooli&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@700&family=Mooli&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feline</title>
+  <meta name="description" content="Feline is a tiny low-poly planet of cats: every breed stands where it comes from.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
-
 <body>
+  <canvas id="scene" aria-label="A tiny 3D planet in space, with each cat breed standing where it comes from"></canvas>
+  <div id="labels" aria-label="Cats on the planet"></div>
 
-    <nav class="navbar">
-        <ul>
-            <li><a href="">Memories</a></li>
-            <li><a href="progress.html">Progress</a></li>
-            <li><a href="">Games</a></li>
-            <li><a href="song.html">About Me</a></li>
-            <li><a href="">Home</a></li>
+  <header class="brand">
+    <h1>Feline</h1>
+  </header>
 
-            <div class="logoBox">
-                <a href="index.html">
-                    <img class="logo" src="images\logo.png">
-                    <span class="logoName">Feline</span>
-                </a>
-            </div>
-        </ul>
-    </nav>
-
-    <main>
-        <div class="bannerContainer">
-            <div><img class="titleImage" src="images\catBanner6.jpg" alt="cat Banner"></div>
-            <div class="title">Shiny's Website</div>
-        </div>
-
-       
-
-    </main>
-
-    <div class="counter">
-        <label id="countLabel">0</label><br>
-        <button id="decreaseBtn">decrease</button>
-        <button id="resetBtn">reset</button>
-        <button id="increaseBtn">increase</button>
+  <aside class="library panel" aria-label="Cat library">
+    <div class="library-head">
+      <h2>Library</h2>
+      <span id="count"></span>
     </div>
+    <input id="search" type="search" placeholder="Search cats…" autocomplete="off">
+    <ul id="cat-list"></ul>
+  </aside>
 
+  <article id="info" class="info panel" hidden></article>
 
-    <label id="xlabel"></label><br>
-    <label id="ylabel"></label><br>
-    <label id="zlabel"></label><br>
-    <button type="button" id="rollButton">roll</button>
-    <br>
-    <label for="myCheckBox">subscribe</label>
-    <input type="checkbox" id="myCheckBox"><br>
+  <p class="hint">drag to spin the planet · scroll to zoom · click a cat</p>
 
-    <label for="visaBtn">Visa</label>
-    <input type="radio" name="card" id="visaBtn">
-    <label for="mastercardBtn">MasterCard</label>
-    <input type="radio" name="card" id="mastercardBtn">
-    <label for="paypalBtn">PayPal</label>
-    <input type="radio" name="card" id="paypalBtn">
-    <button id="myButton">submit</button>
-
-    <p>Number guessing Game</p>
-    
-    <p>Pick a # between 1 - 10</p>
-    <label>Enter a guess</label>
-
-    <input id="guessField">
-    <input type="Submit" id="submitBtn"><br><br>
-
-    <label>Enter a temperature: </label><br>
-    <input type = "text" id="textBox"><br>
-
-    <label>convert to:</label><br>
-    <input type="radio" id="cButton" name="unit">
-    <label>Celsius</label><br>
-    <input type="radio" id="fButton" name="unit">
-    <label>Fahrenheit</label><br>
-
-    <button type="button" id="submitButton">Submit</button><br>
-    <label id="tempLabel"></label>
-
-
-
-
-
-
-    <script src="script.js"></script>
-
-    <form style="display:none; position: relative; text-align: center; color: white; margin-left:25px;"
-        action="index.php" method="POST">
-        <label for="username"> Username:</label>
-        <input type="text" id="username" placeholder="shiny0907" minlength="6" required><br>
-
-        <label for="password"> Password:</label>
-        <input type="password" id="password" minlength="6" required><br>
-
-        <label for="email">Email:</label>
-        <input type="email" id="email" placeholder="example@gmail.com" required><br>
-
-        <label for="phone">Phone #:</label>
-        <input type="tel" id="phone" placeholder="123-456-7890" pattern="{0-9}{3}-{0-9}{3}-{0-9}{4}"><br>
-
-        <label for="bday">Birthdate:</label>
-        <input type="date" id="bday"><br>
-
-        <input type="reset"><br>
-        <input type="submit">
-    </form>
-
-    <img src="images/pixel-cat.gif" alt="catJumping"
-        style="position: relative; left: 41.5%; width: 15%;display: flex; align-items: flex-end;">
-
-    <footer style="background-color: rgb(30, 42, 53); color:rgb(205, 206, 207)">
-        <hr style="margin-top: 0px">
-        Author: Shining<br>
-        &copy; Copyright Reserved <br>
-        <small><a herf="mailto:shiningyu0907@gmail.com">shiningyu0907@outlook.com</a></small><br><br>
-    </footer>
-
+  <noscript><p class="hint">Feline needs JavaScript to show its cats.</p></noscript>
+  <script type="module" src="js/app.js"></script>
 </body>
-
 </html>

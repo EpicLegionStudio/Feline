@@ -103,7 +103,11 @@ Add an object to `data/cats.json`:
     { "name": "Black", "fur": "#453e43", "pattern": null },  // the rest override `look`; null removes a feature
     { "name": "Calico", "fur": "#f6f4f0", "patches": ["#d9822b", "#2b2421"] }
   ],
-  "colorNote": "Optional: shown under the swatches, e.g. for a breed that comes in one colour only."
+  "colorNote": "Optional: shown under the swatches, e.g. for a breed that comes in one colour only.",
+  "sources": [                         // where the facts come from, linked at the bottom of the card
+    { "name": "CFA", "url": "https://cfa.org/breed/persian/" },
+    { "name": "PetMD", "url": "https://www.petmd.com/cat/breeds/persian" }
+  ]
 }
 ```
 

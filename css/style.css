@@ -137,6 +137,9 @@ h2 { font: 13px var(--pixel); margin: 0; color: var(--gold); }
   border: 2px dashed var(--edge);
 }
 .fact b { color: var(--gold); }
+.sources { margin: -4px 0 12px; font-size: 17px; color: var(--muted); }
+.sources a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.sources a:hover, .sources a:focus-visible { color: var(--gold); }
 
 .actions { display: flex; gap: 8px; }
 .actions button { flex: 1; background: #2a170d; border: 2px solid var(--edge); padding: 6px 0; }

@@ -110,6 +110,8 @@ function renderInfo(c) {
     </div>
     <p class="about">${esc(c.about)}</p>
     ${c.funFact ? `<p class="fact"><b>Fun fact:</b> ${esc(c.funFact)}</p>` : ''}
+    ${c.sources?.length ? `<p class="sources">Sources: ${c.sources.map((s) =>
+      `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' · ')}</p>` : ''}
     <div class="actions">
       <button data-step="-1" aria-label="Previous cat">◀ Prev</button>
       <button class="pet" data-pet>Pet ♥</button>

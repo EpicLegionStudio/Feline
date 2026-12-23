@@ -163,18 +163,18 @@ h2 { font: 13px var(--pixel); margin: 0; color: var(--gold); }
 ::-webkit-scrollbar-thumb { background: var(--edge); }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* ---------- phones / narrow screens: scene on top, panels scroll below ---------- */
+/* ---------- phones / narrow screens: the planet on top, a panel below it ----------
+   The page doesn't scroll: the Library fills the space under the planet and scrolls inside itself,
+   and a cat's card covers the Library while it's open (it scrolls inside itself too). */
 @media (max-width: 860px) {
-  html, body { overflow: auto; }
-  body { display: flex; flex-direction: column; }
-  #scene { height: 58vh; }
+  :root { --scene-h: 56vh; }
+  @supports (height: 1dvh) { :root { --scene-h: 56dvh; } }
+  #scene { height: var(--scene-h); }
   .brand { top: 10px; }
   .brand h1 { font-size: 22px; }
-  .library, .info { position: relative; inset: auto; width: auto; max-height: none; margin: 12px; }
-  .info { order: 1; margin-top: calc(58vh + 12px); }
-  .library { order: 2; max-height: 60vh; }
-  .info[hidden] + .hint { display: none; }
-  .hint { top: calc(58vh - 40px); bottom: auto; }
+  .library, .info { left: 10px; right: 10px; top: calc(var(--scene-h) + 6px); bottom: 10px; width: auto; max-height: none; }
+  .info { z-index: 2; background: #1e110b; }
+  .hint { top: calc(var(--scene-h) - 6px); bottom: auto; transform: translate(-50%, -100%); width: max-content; max-width: calc(100% - 40px); font-size: 16px; white-space: normal; text-align: center; }
 }
 
 /* ---------- planet ---------- */

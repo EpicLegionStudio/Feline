@@ -215,7 +215,7 @@ export async function createWorld(canvas, cats, { onPick, onBack, labels, onProg
   const release = (e) => {
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch = 0;
-    if (pointers.size === 0 && downAt && moved < 6) pick(e);
+    if (pointers.size === 0 && downAt && moved < 6 && e.button === 0) pick(e);   // not on a right click
     if (pointers.size === 0) downAt = null;
   };
   canvas.addEventListener('pointerup', release);

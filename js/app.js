@@ -173,5 +173,8 @@ addEventListener('keydown', (e) => {
   if (e.key === ' ') { e.preventDefault(); world.hop(); }
 });
 
+// no browser menu on a right click, except to paste in the search box or open a link in a new tab
+addEventListener('contextmenu', (e) => { if (!e.target.closest?.('input, a')) e.preventDefault(); });
+
 addEventListener('hashchange', route);
 route();

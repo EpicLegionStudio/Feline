@@ -213,6 +213,7 @@
     "colors": [
       { "name": "Blue" },
       { "name": "Black", "fur": "#453e43", "nose": "#2a2426" },
+      { "name": "White", "fur": "#fbfaf6", "nose": "#f0a0a8" },
       { "name": "Lilac", "fur": "#b8aab0", "nose": "#a8909a" },
       { "name": "Cream", "fur": "#ecd2ac", "nose": "#e0a090" },
       { "name": "Silver tabby", "fur": "#c9ccd0", "mark": "#2a2a2e", "pattern": "tabby", "tabbyStyle": "classic", "eyes": "#8fbf3a", "nose": "#b07070" },

@@ -140,6 +140,14 @@ export async function createWorld(canvas, cats, { onPick, onBack, labels, onProg
     const pos = look.clone().addScaledVector(n, Math.sin(fPitch) * fDist).addScaledVector(front, Math.cos(fPitch) * fDist);
     return { pos, look };
   }
+  // between the two views the camera swings round the planet, a little above the ground: a straight line
+  // from up close would go through it
+  const axis = new THREE.Vector3();
+  function arc(from, to, k) {
+    const height = THREE.MathUtils.lerp(from.length(), to.length(), k) + Math.sin(Math.PI * k) * 0.6;
+    axis.crossVectors(from, to).normalize();
+    camera.position.copy(from).normalize().applyAxisAngle(axis, from.angleTo(to) * k).multiplyScalar(height);
+  }
   const focusSpinTilt = (c) => ({ spin: wrap(-c.lon * D2R), tilt: c.lat * D2R - FOCUS_ELEV });
 
   function focus(id) {
@@ -161,7 +169,12 @@ export async function createWorld(canvas, cats, { onPick, onBack, labels, onProg
   }
   function unfocus() {
     if (!focused) return;
-    tween = { from: { spin, tilt, blend }, to: { spin, tilt: THREE.MathUtils.clamp(tilt, -TILT_LIMIT, TILT_LIMIT), blend: 0 }, t: 0, dur: 1.5, release: true };
+    // back to the planet with the cat in the middle: where the view, at this zoom, meets the height it stands at
+    const { pos, look } = planetPose();
+    const at = new THREE.Ray(pos, look.sub(pos).normalize()).intersectSphere(new THREE.Sphere(new THREE.Vector3(), focused.r + CAT_SCALE), new THREE.Vector3());
+    const below = at ? Math.atan2(at.y, at.z) : 0;
+    const home = { spin: wrap(-focused.lon * D2R), tilt: THREE.MathUtils.clamp(focused.lat * D2R - below, -TILT_LIMIT, TILT_LIMIT) };
+    tween = { from: { spin, tilt, blend }, to: { ...home, blend: 0 }, t: 0, dur: 1.5, release: true };
   }
 
   // ---- input: drag to spin (or to look round the focused cat), wheel / pinch to zoom, click to pick ----
@@ -293,7 +306,7 @@ export async function createWorld(canvas, cats, { onPick, onBack, labels, onProg
     const a = planetPose();
     if (focused && blend > 0) {
       const f = focusPose();
-      camera.position.lerpVectors(a.pos, f.pos, blend);
+      arc(a.pos, f.pos, blend);
       tmp.lerpVectors(a.look, f.look, blend);
     } else {
       camera.position.copy(a.pos);
